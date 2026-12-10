@@ -123,9 +123,9 @@ Obtain and use the official records that establish HeLLP's legal identity, statu
 
 Sweet Shop: Survival Service must have its own valid legal identity under the applicable home-jurisdiction law. Its constitution or equivalent governing instrument should authorise its not-for-profit purposes, worldwide operations, ownership and operation of public-service programmes, employment, contracts, property ownership, fundraising and delivery of services.
 
-Record HeLLP's ownership and control in Sweet Shop: Survival Service's governing records and in any public register that records members, controlling persons or parent organisations. Adopt formal resolutions confirming that Sweet Shop: Survival Service operates Rudolph's Ranch as a programme and is the legal party responsible for its assets, contracts, employees, funding, accounts, insurance and regulatory compliance.
+Record HeLLP's ownership and control in Sweet Shop: Survival Service's governing records and in any public register that records members, controlling persons or parent organisations. Adopt formal resolutions confirming that Sweet Shop: Survival Service governs and operates Rudolph's Ranch as its not-for-profit producer and is the legal party responsible for its assets, contracts, employees, funding, accounts, insurance and regulatory compliance.
 
-If Sweet Shop: Survival Service already has legal personality, use its existing entity and amend or supplement its governing records where lawfully required; do not create a duplicate entity merely to establish the programme.
+If Sweet Shop: Survival Service already has legal personality, use its existing entity and amend or supplement its governing records where lawfully required; do not create a duplicate entity merely to establish the Ranch's producer operations.
 
 ### 3. Register Rudolph's Ranch as the not-for-profit producer under Sweet Shop: Survival Service
 
@@ -137,9 +137,9 @@ Use the name “Rudolph's Ranch” in producer records, contracts, grant applica
 
 Section 501(c)(5) is a U.S. federal tax-exemption classification for qualifying labor, agricultural and horticultural organisations. It is not a worldwide nonprofit registration and does not itself create a legal entity.
 
-A qualifying agricultural or horticultural organisation must have the required primary objects: improving conditions for people engaged in agriculture or horticulture, improving agricultural products, or increasing occupational efficiency. Net earnings may not inure to members. The IRS examines actual purposes and activities, not merely the organisation's name or the presence of an agricultural programme.
+A qualifying agricultural or horticultural organisation must have the required primary objects: improving conditions for people engaged in agriculture or horticulture, improving agricultural products, or increasing occupational efficiency. Net earnings may not inure to members. The IRS examines actual purposes and activities, not merely the organisation's name or the presence of agricultural activity.
 
-The complete competitor register includes extensive non-agricultural activities. Consequently, the full portfolio cannot be presumed to qualify under 501(c)(5) merely because Rudolph's Ranch is a producer programme. Assess Sweet Shop: Survival Service's actual primary purposes, activities, resource allocation and governance against the IRS test before filing Form 1024. This tax-classification analysis does not change the parent/programme structure.
+The complete competitor register includes extensive non-agricultural activities. Consequently, the full portfolio cannot be presumed to qualify under 501(c)(5) solely because Rudolph's Ranch carries out agricultural production. Assess Sweet Shop: Survival Service's actual primary purposes, activities, resource allocation and governance against the IRS test before filing Form 1024. This tax-classification analysis does not change the stated parent-producer structure.
 
 IRS references:
 - Agricultural and horticultural organisations: https://www.irs.gov/charities-non-profits/agricultural-organizations-described-in-irc-501c5
