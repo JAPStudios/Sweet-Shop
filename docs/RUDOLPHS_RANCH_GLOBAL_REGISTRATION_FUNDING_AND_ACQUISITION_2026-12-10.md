@@ -195,7 +195,7 @@ Acquisition sequence:
 3. Secure written confirmation from each acquisition funder that its award or gift may be used by this exact buyer for this transaction, that the proposed deed/title arrangement is acceptable, and that the closing schedule and future property use comply with its restrictions.
 4. Assemble a separate property-acquisition budget. Include the purchase price, title and recording charges, legal work, survey, inspections, environmental review, insurance, taxes, immediate repairs and a contingency. Obtain actual quotes rather than inventing amounts.
 5. Have New York real-estate counsel and a title company examine the purchase contract, deed, title, liens, easements, survey, legal access, zoning, permitted uses, well, septic, environmental matters, buildings, insurance and closing requirements.
-6. Execute the purchase contract in the exact legal name of Sweet Shop: Survival Service. The deed should convey title to that same entity unless the final legal structure instead makes a separately incorporated Rudolph's Ranch the approved buyer.
+6. Execute the purchase contract in the exact legal name of Sweet Shop: Survival Service. The deed should convey title to that same entity. Rudolph's Ranch remains the programme using the property and is not a separate purchaser or deed grantee.
 7. At closing, record the deed, bind property and liability insurance, establish restricted-asset accounting and record all grant-imposed use, transfer or resale restrictions.
 8. Operate and maintain the property under the titleholder's legal and financial records, with Rudolph's Ranch recorded as the public-service producer/programme.
 
