@@ -8,7 +8,7 @@ The intended structure is:
 
 **HeLLP → Sweet Shop: Survival Service → Rudolph's Ranch**
 
-HeLLP is the major not-for-profit organisation. Sweet Shop: Survival Service is owned or governed by HeLLP under the legal mechanism available in HeLLP's home jurisdiction. Sweet Shop: Survival Service is the intended property-acquiring parent. Rudolph's Ranch is the not-for-profit producer and public service operating under Sweet Shop: Survival Service.
+HeLLP is the major not-for-profit organisation. Sweet Shop: Survival Service is owned by HeLLP under the legal mechanism available in HeLLP's home jurisdiction. Sweet Shop: Survival Service is the intended property-acquiring parent. Rudolph's Ranch is the not-for-profit producer and public service operating under Sweet Shop: Survival Service.
 
 Rudolph's Ranch is intended to develop not-for-profit competitors across the complete register below. This is not limited to farming, agricultural support, food production or an agricultural innovation centre. A grant's eligibility rules and permitted costs apply to that grant only; they do not narrow the Ranch's overall purpose.
 
