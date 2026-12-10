@@ -51,6 +51,16 @@ The 2027 application is open November 1 through December 20, 2026 at 11:59 p.m. 
 
 Potential use: a clearly bounded agricultural, food-justice or land-sovereignty activity that the programme accepts. The award scale is not a credible substitute for the $465,000 property acquisition. The funder expressly encourages applicants to apply without generative AI and says applications are assessed on the work, creativity, community connection and engagement rather than writing quality. The applicant should prepare and submit the application in their own words.
 
+### New York LAND Project — Tier 4 land-tenure funding (upcoming; eligibility restricted)
+
+Official programme: https://www.nylandproject.com/about-
+
+The LAND Project's Tier 4 is designated for secure land tenure and is expected to cover land acquisition, large-scale improvements, down-payment assistance and professional fees. As of December 10, 2026, the programme page says the award amount and further details are coming soon; it does not yet publish a Tier 4 application deadline or award amount.
+
+The programme's published general eligibility is narrow: applicants must be socially and economically disadvantaged individual farmers who have experienced discrimination affecting access to farming, capital or land, and must materially and substantially participate in operating a New York farm. The programme defines the farm operator as the person or entity in general control of current-year farm operations and making day-to-day management decisions. This is not an established grant for a nonprofit entity purchasing a property before operations begin. Eligibility must be confirmed against the Tier 4 rules when released; childhood plant-growing experience alone does not establish current-year farm-operator status.
+
+Programme overview: https://www.nylandproject.com/
+
 ### NYSERDA Sun and Soil Program (PON 6206) — farm energy and agrivoltaics
 
 Official solicitation: https://portal.nyserda.ny.gov/CORE_Solicitation_Detail_Page?SolicitationId=a0rcr00001HNTqDAAX
@@ -103,6 +113,12 @@ Keep acquisition capital and development capital separate.
 3. Operating capital: separately fund seeds and plants, growing inputs, labour, utilities, maintenance, insurance, food-safety compliance, processing, packaging, distribution and reserves. A capital grant does not automatically fund recurring operations.
 4. Build the budget from documented quotes and a defined operating plan. Do not count unawarded grants, conditional awards, in-kind estimates or restricted funds as available acquisition cash.
 5. Identify the actual legal applicant and proposed title holder before making grant applications or submitting an offer. The legal name, entity type, governing authority, tax status and authority to acquire and hold real property must match the application and purchase documents.
+
+## Parent control and New York nonprofit membership
+
+New York Not-for-Profit Corporation Law § 601 permits a corporation to be the sole member of another corporation only if the parent corporation is owned or controlled by no fewer than three persons. Accordingly, if the proposed HeLLP → Sweet Shop: Survival Service relationship is to be implemented through sole-member governance under New York law, HeLLP's legal form and control structure must satisfy that statutory condition and the subsidiary's certificate/bylaws must establish the membership arrangement. This is a governance-control mechanism, not ordinary share ownership. If either entity is formed under another jurisdiction's law, that jurisdiction's rules govern its parent/member structure.
+
+Official statute: https://www.nysenate.gov/legislation/laws/NPC/601
 
 ## U.S. and international not-for-profit status
 
