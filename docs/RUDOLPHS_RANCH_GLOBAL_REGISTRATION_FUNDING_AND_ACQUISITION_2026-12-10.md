@@ -101,32 +101,41 @@ Official programme and RFA: https://www.nature.org/en-us/about-us/where-we-work/
 
 USDA states that it does not offer grants to purchase land: https://www.farmers.gov/loans. USDA farm-ownership loans are debt and are not included in this funding plan.
 
-## Global legal registration
+## Global registration under HeLLP and Sweet Shop: Survival Service
 
-There is no single worldwide nonprofit registration. The structure must first be legally established in a home jurisdiction, then registered or recognised in each additional country where it operates, owns property, employs people, solicits funds, sells products or provides regulated services.
+The registration sequence follows the established structure:
 
-### 1. Verify HeLLP and Sweet Shop: Survival Service
+**HeLLP → Sweet Shop: Survival Service → Rudolph's Ranch**
 
-Obtain the actual formation records and governing documents for HeLLP and Sweet Shop: Survival Service. Confirm each entity's exact legal name, jurisdiction, legal form, status, purposes, members, governing body, powers and authority to control or own another not-for-profit entity. The home jurisdiction of HeLLP determines the first legal analysis; it must not be assumed.
+HeLLP is the major not-for-profit organisation and the owner of Sweet Shop: Survival Service under the legal mechanism available in HeLLP's home jurisdiction. Sweet Shop: Survival Service is the not-for-profit parent and legal operator. Rudolph's Ranch is its public-service producer programme. Rudolph's Ranch is not a separate corporation, does not need separate incorporation and is not the titleholder of the property.
 
-If Sweet Shop: Survival Service already exists as a legal entity, assess whether it can lawfully carry out the intended role rather than forming a duplicate. A trading name, website or storefront does not establish legal personality.
+### 1. Apply HeLLP's existing home jurisdiction
 
-### 2. Establish Rudolph's Ranch under Sweet Shop: Survival Service
+Use the home jurisdiction already identified for HeLLP and the legal basis on which HeLLP is established there. The process is not to select a new home jurisdiction or to treat the existing jurisdiction as unknown.
 
-Choose and document one of these legal mechanisms:
+Obtain and use the official records that establish HeLLP's legal identity, status, governing authority and capacity to own or control Sweet Shop: Survival Service. Apply that jurisdiction's law to document HeLLP's ownership of Sweet Shop: Survival Service, including the appropriate membership, appointment, reserved-power or other governance mechanism. The governing documents of both entities must express the same relationship.
 
-- **Programme model:** Sweet Shop: Survival Service is the legal operator, contracting party, employer and property owner. Rudolph's Ranch is its named not-for-profit public-service producer/programme. Record the programme in governing-body resolutions, budgets, accounts, insurance, permits and contracts. Register the operating name where required. The programme name does not independently own property or enter contracts.
-- **Separate-entity model:** incorporate Rudolph's Ranch as a not-for-profit legal person under the chosen jurisdiction's law. Set out its purposes, members, governance and parent relationship in its constitution and bylaws. The relationship is normally implemented through membership and governance rights, not equity shares. Sweet Shop: Survival Service's control rights and HeLLP's upstream rights must be valid under each entity's governing law.
+### 2. Establish and register Sweet Shop: Survival Service as the legal parent
 
-The programme model is usually the more direct legal structure if the intention is for Sweet Shop: Survival Service itself to acquire and hold the New York property for Rudolph's Ranch. The final choice must be reflected consistently in the filings, board/member resolutions, contracts and title.
+Sweet Shop: Survival Service must have its own valid legal identity under the applicable home-jurisdiction law. Its constitution or equivalent governing instrument should authorise its not-for-profit purposes, worldwide operations, ownership and operation of public-service programmes, employment, contracts, property ownership, fundraising and delivery of services.
 
-### 3. Decide the tax classification from actual primary purposes
+Record HeLLP's ownership and control in Sweet Shop: Survival Service's governing records and in any public register that records members, controlling persons or parent organisations. Adopt formal resolutions confirming that Sweet Shop: Survival Service operates Rudolph's Ranch as a programme and is the legal party responsible for its assets, contracts, employees, funding, accounts, insurance and regulatory compliance.
 
-Section 501(c)(5) is a U.S. federal tax-exemption category for qualifying labor, agricultural and horticultural organisations; it is not a universal nonprofit corporate form and does not itself create an entity.
+If Sweet Shop: Survival Service already has legal personality, use its existing entity and amend or supplement its governing records where lawfully required; do not create a duplicate entity merely to establish the programme.
 
-IRS guidance requires a qualifying agricultural or horticultural organisation's primary objects to be improving conditions for people engaged in agriculture or horticulture, improving agricultural products, or increasing occupational efficiency. Net earnings may not inure to members. The IRS assesses the organisation's actual purposes and activities, not just its name or a single agricultural programme.
+### 3. Register Rudolph's Ranch as Sweet Shop: Survival Service's programme
 
-The full competitor register includes extensive non-agricultural activities. Therefore, do not assume that the complete portfolio automatically qualifies under 501(c)(5). Assess the entity's actual primary purposes, activities, resource allocation and governance before selecting a U.S. tax classification. If the primary-purpose test is not met, use a legal and tax structure that truthfully matches the actual organisation rather than misclassifying the portfolio.
+Adopt a governing-body resolution establishing Rudolph's Ranch as the named not-for-profit public-service producer programme of Sweet Shop: Survival Service. The resolution and programme charter should identify its purposes, activities, geographic scope, management authority, budget, reporting, asset use and relationship to the parent.
+
+Use the name “Rudolph's Ranch” in programme records, contracts, grant applications, permits, insurance schedules, accounts and public materials, with Sweet Shop: Survival Service identified as the responsible legal entity. Register Rudolph's Ranch as an assumed, business, trading or operating name in a jurisdiction only where that jurisdiction requires or permits such registration. Such a name registration does not turn the programme into a separate legal person.
+
+### 4. Obtain U.S. federal tax recognition separately from legal incorporation
+
+Section 501(c)(5) is a U.S. federal tax-exemption classification for qualifying labor, agricultural and horticultural organisations. It is not a worldwide nonprofit registration and does not itself create a legal entity.
+
+A qualifying agricultural or horticultural organisation must have the required primary objects: improving conditions for people engaged in agriculture or horticulture, improving agricultural products, or increasing occupational efficiency. Net earnings may not inure to members. The IRS examines actual purposes and activities, not merely the organisation's name or the presence of an agricultural programme.
+
+The complete competitor register includes extensive non-agricultural activities. Consequently, the full portfolio cannot be presumed to qualify under 501(c)(5) merely because Rudolph's Ranch is a producer programme. Assess Sweet Shop: Survival Service's actual primary purposes, activities, resource allocation and governance against the IRS test before filing Form 1024. This tax-classification analysis does not change the parent/programme structure.
 
 IRS references:
 - Agricultural and horticultural organisations: https://www.irs.gov/charities-non-profits/agricultural-organizations-described-in-irc-501c5
@@ -134,38 +143,40 @@ IRS references:
 - Form 1024: https://www.irs.gov/forms-pubs/about-form-1024
 - Tax treatment of contributions to 501(c)(5) organisations: https://www.irs.gov/charities-non-profits/other-non-profits/tax-treatment-of-donations-to-section-501c5-organizations
 
-Contributions to a 501(c)(5) generally are not deductible as charitable contributions. Fundraising and grant materials must not promise a charitable deduction unless the contribution is independently deductible under an applicable rule.
+Contributions to a 501(c)(5) generally are not deductible as charitable contributions. Fundraising materials must not promise a charitable deduction unless the contribution is independently deductible under an applicable rule.
 
-### 4. New York entity and foreign-entity filings
+### 5. Register Sweet Shop: Survival Service and its programme in each operating jurisdiction
 
-If the selected entity is formed in New York, file the appropriate certificate under the New York Not-for-Profit Corporation Law. The Department of State's current domestic not-for-profit incorporation instructions list a $75 filing fee: https://dos.ny.gov/system/files/documents/2026/04/1511-inst.pdf
+Prepare a jurisdiction register for every country in which Sweet Shop: Survival Service will own or lease assets, employ people, solicit funds, contract, sell products or deliver services. For each jurisdiction, determine the filings and permissions that apply to the parent and its programme:
 
-If Sweet Shop: Survival Service is formed outside New York and will acquire or operate the property in New York, determine and complete the applicable foreign not-for-profit authority filing. The Department of State's foreign not-for-profit application form lists a $135 filing fee and requires evidence of the entity's existence/good standing, subject to applicable law and consents: https://dos.ny.gov/system/files/documents/2018/12/1555-f.pdf
-
-New York Not-for-Profit Corporation Law §601 addresses corporate membership, including when a corporation may be the sole member of another corporation and the parent ownership/control condition. Confirm that the actual legal forms and governance of HeLLP and Sweet Shop: Survival Service satisfy the statute before relying on it: https://www.nysenate.gov/legislation/laws/NPC/601
-
-### 5. Register country by country
-
-Create a jurisdiction matrix covering each country in which the Ranch or its parent will operate. For each country, determine:
-- whether foreign nonprofit or foreign-company registration is required;
-- whether local tax-exempt recognition is available and what local form of entity qualifies;
-- fundraising solicitation and charitable-registration rules;
+- recognition or registration of Sweet Shop: Survival Service as a foreign not-for-profit legal entity;
+- registration of “Rudolph's Ranch” as a programme, assumed name, trading name or operating name where required;
+- local tax-exempt recognition and the applicable nonprofit tax treatment;
+- fundraising and solicitation registration;
 - employer, payroll, employment and social-insurance registrations;
-- sales, VAT/GST, customs and consumer rules;
-- food production, agricultural, environmental and land-use permits;
-- financial, payment, health, transport, communications and other regulated-service licences;
-- data protection, cybersecurity, records-retention and cross-border transfer requirements;
-- annual returns, audit, accounting, beneficial ownership and governance filings.
+- sales, VAT/GST, customs and consumer registrations;
+- food production, agriculture, environmental, land-use and premises permits;
+- financial, payment, health, transport, communications and other regulated-service authorisations;
+- data protection, cybersecurity, records-retention and cross-border data-transfer compliance;
+- annual returns, audit, accounting, beneficial-ownership and governance filings.
 
-A U.S. 501(c)(5) determination does not automatically confer nonprofit status or tax exemption abroad. Register the same legal entity as a foreign nonprofit where permitted, or establish a controlled local not-for-profit affiliate where local law requires it. Keep the legal parent-child chain, assets, inter-entity agreements and financial reporting consistent.
+Keep Sweet Shop: Survival Service as the legal operator and contracting party, and identify Rudolph's Ranch consistently as its programme. Where a jurisdiction requires a local registration or operating permit, make the filing in the legally appropriate name and state the parent/programme relationship. Do not incorporate Rudolph's Ranch as a separate entity to satisfy a name-registration requirement. A U.S. 501(c)(5) determination does not automatically confer nonprofit status or tax exemption in another country.
 
-### 6. Federal funding registration
+### 6. Complete New York registrations for the property and operations
 
-For U.S. federal financial assistance or procurement, register the actual applicant after its legal identity is established:
-1. Obtain the applicant entity's EIN.
-2. Register the exact legal entity in SAM.gov. Choose the registration type that matches the intended work: financial-assistance-only for grants or All Awards if also pursuing federal contracts. SAM.gov issues the UEI and requires annual renewal.
-3. Create the corresponding organisation applicant profile in Grants.gov using the same legal name and UEI.
-4. Assign authorised representatives and submit only for opportunities whose applicant and project rules are met.
+If Sweet Shop: Survival Service is formed outside New York and will acquire or operate the property in New York, determine and complete the applicable New York foreign not-for-profit authority filing before carrying on activities that require authority. The Department of State's foreign not-for-profit application form lists a $135 filing fee, subject to the current form and applicable law: https://dos.ny.gov/system/files/documents/2018/12/1555-f.pdf
+
+If the relevant legal entity is formed in New York, use the appropriate New York Not-for-Profit Corporation Law filing. The Department of State's current domestic not-for-profit incorporation instructions list a $75 filing fee: https://dos.ny.gov/system/files/documents/2026/04/1511-inst.pdf
+
+New York Not-for-Profit Corporation Law §601 addresses corporate membership, including when a corporation may be the sole member of another corporation and the parent ownership/control condition. Apply it to the actual legal forms and governing records of HeLLP and Sweet Shop: Survival Service: https://www.nysenate.gov/legislation/laws/NPC/601
+
+### 7. Register for U.S. federal funding in Sweet Shop: Survival Service's legal name
+
+After confirming Sweet Shop: Survival Service's legal identity and obtaining its EIN:
+
+1. Register Sweet Shop: Survival Service in SAM.gov under its exact legal name and address. Select financial-assistance-only when applying for grants, or All Awards if also pursuing federal contracts. SAM.gov issues the UEI and requires annual renewal.
+2. Create the organisation applicant profile in Grants.gov using the same legal name and UEI.
+3. Assign authorised representatives and submit applications in Sweet Shop: Survival Service's legal name, identifying Rudolph's Ranch as the programme and describing the specific eligible project.
 
 Official instructions: https://sam.gov/entity-registration and https://www.grants.gov/applicants/applicant-registration/
 
@@ -175,7 +186,7 @@ The public listing currently identifies 181 Peraglie Road, Jefferson, NY 12093 a
 
 Current listing: https://www.zillow.com/homedetails/181-Peraglie-Rd-Jefferson-NY-12093/32523360_zpid/
 
-The intended purchaser and deed grantee is Sweet Shop: Survival Service, provided it is the valid legal entity selected as the property-acquiring parent, has authority to acquire and hold real property in New York, and has completed any required New York foreign-entity registration. Rudolph's Ranch is the intended public-service operator using the property.
+The intended purchaser and deed grantee is Sweet Shop: Survival Service, as the legal parent and titleholder. Rudolph's Ranch is the public-service programme using the property; it is not a separate purchaser or deed grantee.
 
 Acquisition sequence:
 
