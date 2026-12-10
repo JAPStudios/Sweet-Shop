@@ -6,7 +6,7 @@ Research date: 2026-12-10
 
 The stated structure is HeLLP → Sweet Shop: Survival Service → Rudolph's Ranch. Sweet Shop: Survival Service is the proposed property-acquiring parent for Rudolph's Ranch, which is the public-service not-for-profit producer.
 
-Rudolph's Ranch is intended to develop not-for-profit competitors to every service and platform in the supplied register below. This plan does not reduce that objective to conventional farming. Agricultural grants are relevant to the agricultural producer-support functions and farm operations; they do not automatically finance unrelated software, financial, media, retail, transport, health, legal, employment, creative, or other services.
+Rudolph's Ranch is intended to develop not-for-profit competitors to every service and platform in the supplied register below. The complete list defines the intended competitive scope; no listed category is excluded or recast as an ancillary service. A funder's restrictions govern the use of that particular award, not the Ranch's overall purpose. A grant for a separately eligible agricultural project does not redefine Rudolph's Ranch as a producer-support organisation.
 
 Supplied competitive-scope register:
 
@@ -44,7 +44,7 @@ Official programme: https://www.rd.usda.gov/programs-services/business-programs/
 
 Illustrative budget: a $1.5 million Center project could request a $1 million grant and document at least $500,000 in qualifying match. This is a mathematical example, not an award forecast or assurance of eligibility.
 
-This programme is the clearest current route for financing a substantial integrated service operation for agricultural producers. It can support the Ranch's producer-facing business, financial, legal, marketing, product-development, and value-chain functions, provided the application genuinely serves agricultural producers beyond the Ranch itself.
+This is a separate USDA programme for establishing an Agriculture Innovation Center that provides specified services to agricultural producers developing and marketing value-added agricultural products. It is relevant only if the proposed applicant independently elects to establish and operate a qualifying Center and meets the programme's applicant, service, budget, and matching requirements. It is not a funding route for Rudolph's Ranch's complete competitive scope, does not establish the Ranch's purpose, and does not fund the property's purchase price.
 
 ## Current agricultural and land opportunities
 
@@ -113,9 +113,9 @@ A 501(c)(5) classification does not make contributions tax-deductible charitable
 The supplied competitive scope is not one agricultural project. It includes many distinct products and services. The development plan should identify the deliverables and costs for every listed competitor, then seek funding across the appropriate public-interest programmes, foundation grants, and government service or procurement contracts.
 
 Examples of how to align actual work with funder purposes:
-- Agricultural producer services: USDA Agriculture Innovation Center, subject to its producer-service requirements.
-- Farm energy and agrivoltaics: NYSERDA Sun and Soil, subject to site control and programme eligibility. https://portal.nyserda.ny.gov/CORE_Solicitation_Detail_Page?SolicitationId=a0rcr00001HNTqDAAX
-- Soil, water, and farm conservation practices: New York agricultural nonpoint-source programmes through eligible county Soil and Water Conservation District processes. https://agriculture.ny.gov/soil-water/agricultural-nonpoint-source-abatement-and-control-program
+- USDA Agriculture Innovation Center: only for a separately proposed Center that independently meets the programme's requirements. This is not a description of Rudolph's Ranch or a financing source for the complete competitor portfolio.
+- A separately elected agrivoltaics or farm-energy project: NYSERDA Sun and Soil, subject to site control and programme eligibility. This does not define or finance the Ranch's complete competitor portfolio. https://portal.nyserda.ny.gov/CORE_Solicitation_Detail_Page?SolicitationId=a0rcr00001HNTqDAAX
+- Separately elected soil, water, or farm-conservation work: New York agricultural nonpoint-source programmes through eligible county Soil and Water Conservation District processes. https://agriculture.ny.gov/soil-water/agricultural-nonpoint-source-abatement-and-control-program
 - Food aggregation, processing, storage, and distribution: future New York Resilient Food Systems Infrastructure rounds, if reopened.
 - Digital, research, financial, creative, employment, communications, retail, and logistics services: pursue funders and public contracts whose stated purposes and allowable costs specifically cover those services. Agricultural grants should not be represented as financing them.
 
