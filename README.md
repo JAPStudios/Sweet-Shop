@@ -1,45 +1,68 @@
-# Git Integration & Shopify CLI <img align="left" src="https://user-images.githubusercontent.com/89579857/185785022-cab37bf5-26be-4f11-85f0-1fac63c07d3b.png">
+# Sweet Shop: Digital Pantry
 
-This repo is part of Git Integration & Shopify CLI, a set of tools that allows you to write, test, and publish code for your Shopify site locally on your computer. 
+Sweet Shop: Digital Pantry is an online marketplace for independently operated sellers and organisations. It is designed to bring product discovery, seller listings, listing verification, organisation-worker permissions, affordability support and consolidated delivery into one marketplace.
 
-Connect your site to GitHub, develop in your favorite IDE, test your code in real time, and publish your site from the command line.
+## Current application
 
-## Set up this repository in your IDE
-This repo is connected to a Shopify site. That site tracks this repo's default branch. Any code committed and pushed to that branch from your local IDE appears on the site.
+The application is built with React 19 and TanStack Start. It uses Base44 for application data and authentication, with server-side functions for marketplace and account operations.
 
-Before getting started, make sure you have the following things installed:
-* [Git](https://git-scm.com/download)
-* [Node](https://nodejs.org/en/download/), version 14.8 or later.
-* [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) or [yarn](https://yarnpkg.com/getting-started/install)
-* An SSH key [added to your GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
+The current source includes:
 
-To set up your local environment and start coding locally, do the following:
+- A public marketplace that displays verified product listings.
+- Seller profiles and product listing workflows. New and imported listings enter draft status and must pass the verification workflow before appearing publicly.
+- Organisation accounts and active worker-membership checks for listings created on an organisation's behalf.
+- Seller-union membership recorded on seller profiles.
+- Delivery quotes that group sellers sharing a pickup location.
+- Order, shipment and driver-console workflows for recording parcel preparation, collection and delivery.
+- Product provenance fields and maker-compensation requirements for listings identified as made by incarcerated artisans.
 
-1. Open your terminal and navigate to where you want to store the repo.
-1. Clone the repo by running `git clone <your-repository-url>`.
-1. Navigate to the repo's directory by running `cd <directory-name>`.
-1. Install the repo's dependencies by running `npm install` or `yarn install`.
-1. Install the Shopify CLI by running `npm install -g @shopify/cli` or `yarn global add @shopify/cli`.  
-   Once you've installed the CLI globally, you can use it with any Shopify site's repo.
+## Current implementation limits
 
-For more information, see [Setting up Git Integration & Wix CLI](https://support.wix.com/en/article/velo-setting-up-git-integration-wix-cli-beta).
+The repository does not yet implement every planned service or transaction flow. These limits are important and should not be represented as completed functionality:
 
-## Write Velo code in your IDE
-Once your repo is set up, you can write code in it as you would in any other non-Shopify project. The repo's file structure matches the [public](https://support.shopify.com/en/article/velo-working-with-the-velo-sidebar#public), [backend](https://support.shopify.com/en/article/velo-working-with-the-velo-sidebar#backend), and [page code](https://support.shopify.com/en/article/velo-working-with-the-velo-sidebar#page-code) sections in Editor X.
+- Checkout is currently closed. The checkout page identifies Wix Payments as the selected provider, but the order-creation server function deliberately returns an unavailable response. No payment is confirmed and no order or stock reservation is created through checkout.
+- Butter Bank income-assessment requests are not implemented. Until that workflow is implemented, the application does not apply income-based price reductions.
+- The driver console records parcel and shipment status in the application. The UnterSous pickup-run request is currently a placeholder and does not dispatch a run.
+- JaMail authentication and organisation-employment verification are not implemented as a connected identity flow. The current application uses its existing Base44 sign-in and in-app organisation membership records.
 
-Learn more about [this repo's file structure](https://support.shopify.com/en/article/velo-understanding-your-sites-github-repository-beta).
+These are implementation-status notes, not restrictions on the intended scope of Digital Pantry.
 
-## Test your code with the Local Editor
-The Local Editor allows you test changes made to your site in real time. The code in your local IDE is synced with the Local Editor, so you can test your changes before committing them to your repo. You can also change the site design in the Local Editor and sync it with your IDE.
+## Development
 
-Start the Local Editor by navigating to this repo's directory in your terminal and running `shopify dev`.
+The project uses Node.js and npm.
 
-For more information, see [Working with the Local Editor](https://support.shopify.com/en/article/velo-working-with-the-local-editor-beta).
+```bash
+npm install
+npm run dev
+```
 
-## Preview and publish with the Shopify CLI
-The Shopify CLI is a tool that allows you to work with your site locally from your computer's terminal. You can use it to build a preview version of your site and publish it. You can also use the CLI to install [approved npm packages](https://support.shopify.com/en/article/velo-working-with-npm-packages) to your site.
+Available checks and build commands:
 
-Learn more about [working with the Shopify CLI](https://support.shopify.com/en/article/velo-working-with-the-shopify-cli-beta).
+```bash
+npm run lint
+npm run build
+```
 
-## Invite contributors to work with you
-Git Integration & Shopify CLI extends Editor X's [concurrent editing](https://support.shopify.com/en/article/editor-x-about-concurrent-editing) capabilities. Invite other developers as collaborators on your [site](https://support.shopify.com/en/article/inviting-people-to-contribute-to-your-site) and your [GitHub repo](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-access-to-your-personal-repositories/inviting-collaborators-to-a-personal-repository). Multiple developers can work on a site's code at once.
+The app is configured for the Base44 runtime and Cloudflare Workers build environment. Use the Base44 CLI for Base44-specific development and deployment workflows:
+
+```bash
+base44 dev
+base44 deploy
+```
+
+Secrets, when a real server-side integration has been implemented and its configuration is defined, belong in Base44's server-side secrets store. Never place credentials in browser code or commit them to this repository.
+
+## Repository structure
+
+- `src/routes/`: file-based TanStack Router pages.
+- `src/lib/`: server functions, authentication middleware, marketplace operations and service workflows.
+- `src/components/`: shared application and interface components.
+- `base44/entities/`: Base44 entity schemas.
+- `docs/`: project documentation.
+- `upstream/`: Git submodule references to external repositories. A submodule reference is not, by itself, a source-code integration into the Digital Pantry application.
+
+## Contribution and integration
+
+Changes should preserve the existing JavaScript/JSX and TanStack Start conventions. Read `AGENTS.md` before making application changes. Run `npm run lint` before completing code changes and run the build when the available environment supports it.
+
+External projects should only be incorporated after their relevance, source contents, licence and compatibility have been reviewed. Do not describe a linked repository or submodule as an implemented Digital Pantry feature unless its code has actually been integrated and verified.
