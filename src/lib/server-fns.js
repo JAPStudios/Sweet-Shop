@@ -145,12 +145,6 @@ const resolveOrganisation = async (asUser, user, organisationId) => {
       { status: 403 },
     );
   }
-  if (membership.role === "worker" && !membership.jamail_verified) {
-    throw Object.assign(
-      new Error("JaMail has not confirmed that this worker is employed by the organisation."),
-      { status: 403 },
-    );
-  }
   return organisation;
 };
 
