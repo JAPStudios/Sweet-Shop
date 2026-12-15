@@ -89,9 +89,9 @@ function OrganisationPage() {
       <div className="mt-6 flex items-start gap-3 rounded-2xl bg-muted/70 p-4">
         <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-primary/70" />
         <p className="text-xs leading-relaxed text-muted-foreground">
-          JaMail is not connected, so no worker's identity or employment has been confirmed by JaMail and the
-          organisation stays pending verification. Memberships recorded here are enforced by this app: a revoked
-          worker can no longer create or edit listings on the organisation's behalf.
+          The JaMail connection is not configured, so this application does not synchronise organisation or
+          employee permissions with JaMail. Organisation accounts remain pending verification. Memberships recorded
+          here are local records; revoking one removes this application's listing access for that worker.
         </p>
       </div>
 
