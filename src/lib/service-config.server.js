@@ -15,10 +15,6 @@ const CONFIG = {
     BUTTER_BANK_API_BASE_URL: present("BUTTER_BANK_API_BASE_URL"),
     BUTTER_BANK_API_KEY: present("BUTTER_BANK_API_KEY"),
   },
-  untersous: {
-    UNTERSOUS_API_BASE_URL: present("UNTERSOUS_API_BASE_URL"),
-    UNTERSOUS_API_KEY: present("UNTERSOUS_API_KEY"),
-  },
 };
 
 export function serviceConfigStatus() {
