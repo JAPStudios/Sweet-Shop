@@ -130,15 +130,26 @@ const resolveOrganisation = async (asUser, user, organisationId) => {
     organisation_id: organisationId,
     worker_email: email,
   });
-  if (!memberships.some((row) => row.status === "active")) {
+  const membership = memberships.find((row) => row.status === "active");
+  if (!membership) {
     throw Object.assign(
       new Error("Your membership of that organisation is not active, so you cannot list on its behalf."),
       { status: 403 },
     );
   }
+
   const organisation = await asUser.entities.Organisation.get(organisationId).catch(() => null);
-  if (!organisation || organisation.status === "suspended") {
-    throw Object.assign(new Error("That organisation account cannot publish listings."), { status: 403 });
+  if (!organisation || organisation.status !== "active") {
+    throw Object.assign(
+      new Error("That organisation has not been verified by JaMail and cannot publish listings."),
+      { status: 403 },
+    );
+  }
+  if (membership.role === "worker" && !membership.jamail_verified) {
+    throw Object.assign(
+      new Error("JaMail has not confirmed that this worker is employed by the organisation."),
+      { status: 403 },
+    );
   }
   return organisation;
 };
