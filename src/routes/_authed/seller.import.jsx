@@ -253,7 +253,7 @@ function ImportPage() {
           <p>Any category name is accepted. Suggested categories: {CATEGORIES.map((item) => item.value).join(", ")}.</p>
           <p>Maker types: {Object.keys(MAKER_TYPES).join(", ")}.</p>
           <p>Use true or false for is_on_demand. Made-to-order rows require stock 0 and a lead time; stocked rows require stock of at least 1.</p>
-          <p>Organisation-made rows must include the organisation_id of an active organisation for which the importing account has an active, JaMail-confirmed membership.</p>
+          <p>Organisation-made rows must include the organisation_id of an active organisation for which the importing account has an active membership. Employee memberships must also be confirmed by JaMail.</p>
           <p>Description is required. Provenance details are optional. Incarcerated-artisan rows require a positive compensation rate per item. image_url is optional.</p>
           <p>Quote fields containing commas or line breaks. Common export headers are mapped automatically; provenance/materials, category, price and stock or made-to-order details must still be present. Rows are processed in batches of 50; there is no app-imposed total listing limit.</p>
         </div>
