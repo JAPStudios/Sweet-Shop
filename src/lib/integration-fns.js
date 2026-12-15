@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
-import { serviceConfigStatus } from "@/lib/service-config.server";
 
 export const getIntegrationStatus = createServerFn({ method: "GET" })
   .middleware([requireUser])
@@ -9,11 +8,12 @@ export const getIntegrationStatus = createServerFn({ method: "GET" })
     if (context.user.role !== "admin") {
       throw Object.assign(new Error("Administrator access is required."), { status: 403 });
     }
+    const { serviceConfigStatus } = await import("@/lib/service-config.server");
     return { statuses: serviceConfigStatus() };
   });
 
-// The consolidated pickup run a driver would hand to UnterSous: the stops they
-// selected, in the order the console grouped them. It cannot be dispatched yet.
+// The selected stops are validated, but this function does not dispatch them.
+// No UnterSous API contract has been supplied or verified in this repository.
 export const requestUnterSousPickupRun = createServerFn({ method: "POST" })
   .middleware([requireUser])
   .validator(
@@ -33,12 +33,9 @@ export const requestUnterSousPickupRun = createServerFn({ method: "POST" })
     if (context.user.role !== "admin" && context.user.role !== "driver") {
       throw Object.assign(new Error("Driver access is required."), { status: 403 });
     }
-    const status = serviceConfigStatus().untersous;
     throw Object.assign(
       new Error(
-        status.configured
-          ? "UnterSous credentials are present, but the dispatch adapter has not been completed against UnterSous's API. The pickup run was not sent — record collection in the console."
-          : `UnterSous pickup dispatch is not connected. Required configuration: ${status.missing.join(", ")}. The pickup run was not sent — record collection in the console.`,
+        "UnterSous dispatch is not implemented. No pickup run was sent and no driver was assigned.",
       ),
       { status: 503 },
     );
