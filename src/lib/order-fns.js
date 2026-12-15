@@ -79,10 +79,10 @@ export const getDeliveryQuote = createServerFn({ method: "POST" })
   .validator(z.object({
     items: z.array(
       z.object({
-        product_id: z.string().min(1),
+        product_id: z.string().min(1).max(128),
         quantity: z.number().int().min(1),
       }),
-    ).min(1),
+    ).min(1).max(50),
   }))
   .handler(async ({ data, context }) => {
     const svc = context.getBase44().asServiceRole;
@@ -123,7 +123,7 @@ export const createOrder = createServerFn({ method: "POST" })
 
 export const getOrderDetail = createServerFn({ method: "GET" })
   .middleware([requireUser])
-  .validator(z.object({ order_id: z.string().min(1) }))
+  .validator(z.object({ order_id: z.string().min(1).max(128) }))
   .handler(async ({ data, context }) => {
     const asUser = context.getBase44();
     const isAdmin = context.user.role === "admin";
@@ -188,7 +188,7 @@ export const getOrderDetail = createServerFn({ method: "GET" })
 
 export const updateShipmentStatus = createServerFn({ method: "POST" })
   .middleware([requireUser])
-  .validator(z.object({ shipment_id: z.string().min(1), status: z.enum(["packing", "ready_for_pickup"]) }))
+  .validator(z.object({ shipment_id: z.string().min(1).max(128), status: z.enum(["packing", "ready_for_pickup"]) }))
   .handler(async ({ data, context }) => {
     const asUser = context.getBase44();
     const shipment = await asUser.entities.Shipment.get(data.shipment_id).catch(() => null);
