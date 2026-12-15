@@ -6,7 +6,7 @@ export const EXTERNAL_SERVICES = [
   {
     key: "jamail",
     name: "JaMail",
-    role: "Sign-in for individuals and organisation workers, and the record of who is employed by which organisation.",
+    role: "JaMail accounts and organisation/employee permissions, including revoking an employee’s access when employment ends.",
     requires: [
       "JAMAIL_ISSUER_URL",
       "JAMAIL_CLIENT_ID",
@@ -14,32 +14,32 @@ export const EXTERNAL_SERVICES = [
       "JAMAIL_ORGANISATION_SCOPE",
     ],
     endpoints: [
-      "Identity and organisation-membership integration is not implemented.",
+      "JaMail account sign-in and organisation/employee permission integration are not implemented.",
     ],
     meanwhile:
-      "Accounts sign in with Base44 email sign-in. Organisation memberships and revocations are recorded in this app and enforced when a worker lists goods, but JaMail has not confirmed any identity or employment status.",
+      "The app currently uses Base44 email sign-in and records organisation memberships locally. It can revoke a recorded membership, but JaMail accounts and JaMail-confirmed employment are not connected.",
   },
   {
     key: "butter_bank",
     name: "Butter Bank",
-    role: "Verification of a buyer's income so essentials can be priced according to the institution's assessment.",
+    role: "Income eligibility recognised by Butter Bank determines the price reductions applied to essentials.",
     requires: ["BUTTER_BANK_API_BASE_URL", "BUTTER_BANK_API_KEY"],
     endpoints: [
-      "Income-assessment integration is not implemented.",
+      "The income-assessment and price-adjustment connection is not implemented.",
     ],
     meanwhile:
-      "No assessment can be requested, so no income-adjusted price is calculated. Every basket is priced at the seller's listed price.",
+      "No Butter Bank assessment can currently be requested. The seller’s listed price remains unchanged; no income band or discount is invented.",
   },
   {
     key: "untersous",
     name: "UnterSous",
-    role: "Driver pickup and delivery, including collecting parcels from several sellers before delivering them.",
+    role: "Drivers use the UnterSous mobile application to collect sellers’ packaged orders and deliver them. A multi-seller order requires collection from each seller; sellers at the same pickup location are grouped for delivery pricing.",
     requires: [],
     endpoints: [
-      "The dispatch workflow and its integration contract have not been implemented or verified.",
+      "The mobile-application handoff and delivery-status connection are not implemented.",
     ],
     meanwhile:
-      "The pickup console groups parcels by pickup location and records collection and delivery by hand. The app does not currently dispatch a run or assign a driver through UnterSous.",
+      "The current pickup board can group parcels by pickup location and record collection and delivery manually. It does not open the UnterSous mobile application, dispatch a run or assign a driver.",
   },
 ];
 
