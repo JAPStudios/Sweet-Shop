@@ -4,7 +4,6 @@ import { useServerFn } from "@tanstack/react-start";
 import { CheckCheck, MapPin, PackageCheck, Truck } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { collectShipments, deliverShipment, listPickupBoard } from "@/lib/driver-fns";
-import { requestUnterSousPickupRun } from "@/lib/integration-fns";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authed/driver")({
@@ -17,7 +16,6 @@ function DriverPage() {
   const loadBoard = useServerFn(listPickupBoard);
   const collect = useServerFn(collectShipments);
   const deliver = useServerFn(deliverShipment);
-  const dispatchRun = useServerFn(requestUnterSousPickupRun);
   const [locations, setLocations] = useState([]);
   const [inTransit, setInTransit] = useState([]);
   const [selected, setSelected] = useState([]);
@@ -60,18 +58,6 @@ function DriverPage() {
     }
   };
 
-  const runDispatch = async () => {
-    setBusy(true);
-    setError("");
-    try {
-      await dispatchRun({ data: { stops } });
-    } catch (err) {
-      setError(err?.message || "The pickup run could not be sent to UnterSous.");
-    } finally {
-      setBusy(false);
-    }
-  };
-
   const runDeliver = async (shipmentId) => {
     setBusy(true);
     setError("");
@@ -101,13 +87,6 @@ function DriverPage() {
   }
 
   const totalParcels = locations.reduce((count, location) => count + location.parcels.length, 0);
-  const stops = locations
-    .map((location) => ({
-      pickup_location_key: location.key,
-      parcel_count: location.parcels.filter((parcel) => selected.includes(parcel.id)).length,
-    }))
-    .filter((stop) => stop.parcel_count > 0);
-
   return (
     <div className="mx-auto max-w-5xl px-5 py-12">
       <p className="eyebrow">Pickup console</p>
@@ -184,14 +163,10 @@ function DriverPage() {
                 {locations.length === 1 ? "location" : "locations"}
               </p>
               <div className="flex flex-wrap gap-2">
-                <Button
-                  variant="outline"
-                  className="rounded-full"
-                  disabled={stops.length === 0 || busy}
-                  onClick={runDispatch}
-                >
-                  Request UnterSous run
-                </Button>
+                <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">
+                  UnterSous mobile-application handoff is not connected. This console records parcel status; it
+                  does not dispatch drivers.
+                </p>
                 <Button className="rounded-full" disabled={selected.length === 0 || busy} onClick={runCollect}>
                   <Truck className="mr-1.5 h-4 w-4" /> Mark collected
                 </Button>
