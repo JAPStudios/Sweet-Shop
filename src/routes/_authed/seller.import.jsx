@@ -12,7 +12,7 @@ export const Route = createFileRoute("/_authed/seller/import")({
   component: ImportPage,
 });
 
-const HEADER = "title,price,category,description,provenance,stock,maker_type,maker_name,maker_compensation,is_on_demand,lead_time_days,image_url";
+const HEADER = "title,price,category,description,provenance,stock,maker_type,organisation_id,maker_name,maker_compensation,is_on_demand,lead_time_days,image_url";
 
 function normalizeHeader(value) {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -99,6 +99,7 @@ function parseCsv(text) {
       provenance: column("provenance", "materials", "productmaterials", "madefrom"),
       stock: stockRaw === "" ? (is_on_demand === true ? 0 : Number.NaN) : Number(stockRaw),
       maker_type: column("makertype", "madeby") || "self",
+      organisation_id: column("organisationid", "orgid") || undefined,
       maker_name: column("makername", "vendor", "seller", "shopname") || undefined,
       maker_compensation_cents: compensationCentsRaw !== ""
         ? Number(compensationCentsRaw)
@@ -133,6 +134,7 @@ function rowErrors(row) {
   if (!row.category.trim()) errors.push("category");
   if (!row.description.trim()) errors.push("description");
   if (!validMaker) errors.push("maker type");
+  if (row.maker_type === "organisation" && !row.organisation_id) errors.push("organisation ID");
   if (!validOnDemand) errors.push("made-to-order flag");
   if (!validStock) errors.push("stock or made-to-order lead time");
   if (!validLeadTime) errors.push("lead time");
@@ -251,6 +253,7 @@ function ImportPage() {
           <p>Any category name is accepted. Suggested categories: {CATEGORIES.map((item) => item.value).join(", ")}.</p>
           <p>Maker types: {Object.keys(MAKER_TYPES).join(", ")}.</p>
           <p>Use true or false for is_on_demand. Made-to-order rows require stock 0 and a lead time; stocked rows require stock of at least 1.</p>
+          <p>Organisation-made rows must include the organisation_id of an active organisation for which the importing account has an active, JaMail-confirmed membership.</p>
           <p>Description is required. Provenance details are optional. Incarcerated-artisan rows require a positive compensation rate per item. image_url is optional.</p>
           <p>Quote fields containing commas or line breaks. Common export headers are mapped automatically; provenance/materials, category, price and stock or made-to-order details must still be present. Rows are processed in batches of 50; there is no app-imposed total listing limit.</p>
         </div>
