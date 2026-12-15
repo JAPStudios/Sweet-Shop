@@ -142,7 +142,9 @@ function OrganisationPage() {
               {state.membership ? (
                 <p className="mt-2 text-sm text-muted-foreground">
                   You are recorded as {state.membership.role === "owner" ? "the owner" : "a worker"} of{" "}
-                  {organisation.name}. You can list goods on its behalf from the listing form.
+                  {organisation.name}. {organisation.status === "active"
+                    ? "You can list goods on its behalf from the listing form."
+                    : "The organisation is pending JaMail verification, so listings cannot yet be created on its behalf."}
                 </p>
               ) : (
                 <p className="mt-2 text-sm text-muted-foreground">
