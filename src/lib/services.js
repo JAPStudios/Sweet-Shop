@@ -1,6 +1,6 @@
-// External services Digital Pantry depends on but is not connected to.
-// Nothing here calls a provider: it states what each connection needs, so the
-// app can show an honest status instead of pretending the service exists.
+// External services Digital Pantry is intended to work with.
+// This file records the intended roles and the implementation status. It does
+// not invent provider credentials, endpoints or an integration contract.
 
 export const EXTERNAL_SERVICES = [
   {
@@ -14,9 +14,7 @@ export const EXTERNAL_SERVICES = [
       "JAMAIL_ORGANISATION_SCOPE",
     ],
     endpoints: [
-      "OpenID Connect discovery, authorisation and token exchange for individual and worker accounts",
-      "Organisation membership read for a given organisation account",
-      "Employment-end notification — a signed webhook or a membership poll interval — so access is removed when employment ends",
+      "Identity and organisation-membership integration is not implemented.",
     ],
     meanwhile:
       "Accounts sign in with Base44 email sign-in. Organisation memberships and revocations are recorded in this app and enforced when a worker lists goods, but JaMail has not confirmed any identity or employment status.",
@@ -27,9 +25,7 @@ export const EXTERNAL_SERVICES = [
     role: "Verification of a buyer's income so essentials can be priced according to the institution's assessment.",
     requires: ["BUTTER_BANK_API_BASE_URL", "BUTTER_BANK_API_KEY"],
     endpoints: [
-      "Assessment request returning a reference for the buyer",
-      "Assessment result — the outcome and the price adjustment the institution authorises — by signed webhook or a result read",
-      "The institution's consent and redirect requirements for the buyer",
+      "Income-assessment integration is not implemented.",
     ],
     meanwhile:
       "No assessment can be requested, so no income-adjusted price is calculated. Every basket is priced at the seller's listed price.",
@@ -38,14 +34,12 @@ export const EXTERNAL_SERVICES = [
     key: "untersous",
     name: "UnterSous",
     role: "Driver pickup and delivery, including collecting parcels from several sellers before delivering them.",
-    requires: ["UNTERSOUS_API_BASE_URL", "UNTERSOUS_API_KEY"],
+    requires: [],
     endpoints: [
-      "Pickup-run creation with stops, parcel references and pickup windows",
-      "Driver assignment and run status read",
-      "Delivery status notification — a signed webhook or a poll interval — so order tracking stays current",
+      "The dispatch workflow and its integration contract have not been implemented or verified.",
     ],
     meanwhile:
-      "The pickup console groups parcels by pickup location and records collection and delivery by hand. No run is dispatched to UnterSous and no driver is assigned by the app.",
+      "The pickup console groups parcels by pickup location and records collection and delivery by hand. The app does not currently dispatch a run or assign a driver through UnterSous.",
   },
 ];
 
