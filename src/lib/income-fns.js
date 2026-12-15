@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireUser } from "@/lib/auth-middleware";
-import { serviceConfigStatus } from "@/lib/service-config.server";
 
 // Income-adjusted essentials depend on a Butter Bank assessment. Until that
 // connection exists there is no assessment, so every basket is priced at the
@@ -14,7 +13,7 @@ export const getIncomeAccess = createServerFn({ method: "GET" })
       10,
     );
     return {
-      connected: serviceConfigStatus().butter_bank.configured,
+      connected: false,
       verified: rows.find((row) => row.status === "verified") ?? null,
       latest: rows[0] ?? null,
     };
@@ -23,12 +22,9 @@ export const getIncomeAccess = createServerFn({ method: "GET" })
 export const requestIncomeAssessment = createServerFn({ method: "POST" })
   .middleware([requireUser])
   .handler(async () => {
-    const status = serviceConfigStatus().butter_bank;
     throw Object.assign(
       new Error(
-        status.configured
-          ? "Butter Bank credentials are present, but the verification adapter has not been completed against the institution's API. No assessment was created and no price adjustment was applied."
-          : `Butter Bank income verification is not connected. Required configuration: ${status.missing.join(", ")}. No assessment was created and no price adjustment was applied.`,
+        "The Butter Bank income-assessment and price-adjustment connection is not implemented. No assessment was created and no price adjustment was applied.",
       ),
       { status: 503 },
     );
