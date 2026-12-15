@@ -33,7 +33,7 @@ export default function ServiceStatusCard({ service, status }) {
       </ul>
 
       <h3 className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-foreground/60">
-        Required endpoints
+        Integration implementation
       </h3>
       <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-muted-foreground">
         {service.endpoints.map((endpoint) => (
