@@ -19,18 +19,24 @@ export default function ServiceStatusCard({ service, status }) {
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{service.role}</p>
 
       <h3 className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-foreground/60">
-        Required configuration
+        Configuration requirements
       </h3>
-      <ul className="mt-2 space-y-1">
-        {service.requires.map((name) => (
-          <li key={name} className="flex items-center justify-between gap-3 font-mono text-xs">
-            <span>{name}</span>
-            <span className={missing.includes(name) ? "text-destructive" : "text-muted-foreground"}>
-              {missing.includes(name) ? "missing" : "set"}
-            </span>
-          </li>
-        ))}
-      </ul>
+      {service.requires.length > 0 ? (
+        <ul className="mt-2 space-y-1">
+          {service.requires.map((name) => (
+            <li key={name} className="flex items-center justify-between gap-3 font-mono text-xs">
+              <span>{name}</span>
+              <span className={missing.includes(name) ? "text-destructive" : "text-muted-foreground"}>
+                {missing.includes(name) ? "missing" : "set"}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+          No provider-specific configuration requirements have been confirmed.
+        </p>
+      )}
 
       <h3 className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-foreground/60">
         Integration implementation
