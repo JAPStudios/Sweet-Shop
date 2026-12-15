@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
+import { serviceConfigStatus } from "@/lib/service-config.server";
 
 export const getIntegrationStatus = createServerFn({ method: "GET" })
   .middleware([requireUser])
@@ -8,7 +9,6 @@ export const getIntegrationStatus = createServerFn({ method: "GET" })
     if (context.user.role !== "admin") {
       throw Object.assign(new Error("Administrator access is required."), { status: 403 });
     }
-    const { serviceConfigStatus } = await import("@/lib/service-config.server");
     return { statuses: serviceConfigStatus() };
   });
 
