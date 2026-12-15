@@ -7,12 +7,7 @@ export const EXTERNAL_SERVICES = [
     key: "jamail",
     name: "JaMail",
     role: "JaMail accounts and organisation/employee permissions, including revoking an employee’s access when employment ends.",
-    requires: [
-      "JAMAIL_ISSUER_URL",
-      "JAMAIL_CLIENT_ID",
-      "JAMAIL_CLIENT_SECRET",
-      "JAMAIL_ORGANISATION_SCOPE",
-    ],
+    requires: [],
     endpoints: [
       "JaMail account sign-in and organisation/employee permission integration are not implemented.",
     ],
@@ -23,7 +18,7 @@ export const EXTERNAL_SERVICES = [
     key: "butter_bank",
     name: "Butter Bank",
     role: "Income eligibility recognised by Butter Bank determines the price reductions applied to essentials.",
-    requires: ["BUTTER_BANK_API_BASE_URL", "BUTTER_BANK_API_KEY"],
+    requires: [],
     endpoints: [
       "The income-assessment and price-adjustment connection is not implemented.",
     ],
