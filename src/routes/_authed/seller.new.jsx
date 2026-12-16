@@ -260,7 +260,7 @@ function NewListingPage() {
                 ))}
               </select>
               <p className="mt-1.5 text-xs text-muted-foreground">
-                Organisation listings use the organisation's name. A listing can be created on its behalf only when the organisation is active and any required worker verification is recorded.
+                Organisation listings use the organisation's name. A listing can be created on its behalf only when the organisation and the employee's membership are both active.
               </p>
             </div>
           )}
