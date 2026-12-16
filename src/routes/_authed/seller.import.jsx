@@ -355,6 +355,24 @@ function ImportPage() {
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Import active products from the connected Shopify stores. Each available variant becomes its own Digital Pantry draft listing so its price and tracked stock remain distinct. The import does not change the source store or publish listings here.
           </p>
+          {memberships.length > 0 && (
+            <div className="mt-5">
+              <label htmlFor="shopify-organisation" className="block text-sm font-medium">List on behalf of</label>
+              <select
+                id="shopify-organisation"
+                value={organisationId}
+                onChange={(event) => setOrganisationId(event.target.value)}
+                className="mt-2 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+              >
+                <option value="">Your own shop</option>
+                {memberships.map((membership) => (
+                  <option key={membership.id} value={membership.organisation_id} disabled={!membership.can_list}>
+                    {membership.organisation_name}{membership.can_list ? "" : " — pending verification"}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
           <label htmlFor="shopify-source" className="mt-5 block text-sm font-medium">Source store</label>
           <select
             id="shopify-source"
