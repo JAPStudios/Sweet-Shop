@@ -24,11 +24,11 @@
     },
     "reference": {
       "type": "string",
-      "description": "Reference returned by Butter Bank for this income-eligibility determination."
+      "description": "Reference returned by the financial institution for this assessment."
     },
     "adjustment_percent": {
       "type": "number",
-      "description": "Affordability adjustment for eligible essential goods, supplied by Butter Bank. Digital Pantry does not calculate or invent this value."
+      "description": "Price adjustment the institution authorises for essentials. Supplied only by a Butter Bank response; the app never calculates or invents it."
     },
     "assessed_at": {
       "type": "string",
