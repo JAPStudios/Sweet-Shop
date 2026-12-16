@@ -1,71 +1,235 @@
-# Sweet Shop: Digital Pantry
+# Git Integration & Wix CLI <img align="left" src="https://user-images.githubusercontent.com/89579857/185785022-cab37bf5-26be-4f11-85f0-1fac63c07d3b.png">
 
-Sweet Shop: Digital Pantry is an open online marketplace where individuals and organisations can sell their own creations independently, without cost or restriction, and where people can order life essentials at reduced or no cost according to income eligibility recognised by Butter Bank.
+This repo is part of Git Integration & Wix CLI, a set of tools that allows you to write, test, and publish code for your Wix site locally on your computer. 
 
-The project is designed around affordable life essentials while also accommodating other reasonably priced goods. Sellers package all items belonging to one order together. For a multi-seller order, the delivery model has the driver collect the packages from each seller before delivering the consolidated order to the buyer. Checkout is intended to calculate delivery charges, with a discount when multiple items come from the same seller pickup location.
+Connect your site to GitHub, develop in your favorite IDE, test your code in real time, and publish your site from the command line.
 
-The marketplace is intended to make every user part of the seller union. Individuals and organisations can sell their own goods; organisations use employee accounts associated with the organisation. When an employee leaves, the organisation's worker access is revoked and the account remains a regular marketplace account. JaMail is the intended account and organisation identity service.
+## Set up this repository in your IDE
+This repo is connected to a Wix site. That site tracks this repo's default branch. Any code committed and pushed to that branch from your local IDE appears on the site.
 
-The catalogue also includes handcrafted, made-to-order products made by incarcerated artisans. Their work is offered internationally and the maker receives financial compensation. Product listings are not made public until Digital Pantry has checked the seller's legitimacy and tested the product. Shopify and other seller-authorised catalogue sources are inputs to this marketplace, not replacements for the Digital Pantry listing-verification process.
+Before getting started, make sure you have the following things installed:
+* [Git](https://git-scm.com/download)
+* [Node](https://nodejs.org/en/download/), version 14.8 or later.
+* [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) or [yarn](https://yarnpkg.com/getting-started/install)
+* An SSH key [added to your GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
 
-## Project components in this repository
+To set up your local environment and start coding locally, do the following:
 
-This repository contains the Shopify-connected website source and the full-stack Base44 application for the same Sweet Shop: Digital Pantry project. The application uses TanStack Start, React 19 and JavaScript. It is hosted through Base44 and uses Base44 entities and server functions for application data and operations.
+1. Open your terminal and navigate to where you want to store the repo.
+1. Clone the repo by running `git clone <your-repository-url>`.
+1. Navigate to the repo's directory by running `cd <directory-name>`.
+1. Install the repo's dependencies by running `npm install` or `yarn install`.
+1. Install the Wix CLI by running `npm install -g @wix/cli` or `yarn global add @wix/cli`.  
+   Once you've installed the CLI globally, you can use it with any Wix site's repo.
 
-- `src/routes/` contains the application pages.
-- `src/lib/` contains server-side marketplace, seller, catalogue, organisation, income, order and integration functions.
-- `base44/entities/` contains the application data models.
-- `docs/catalog-import.md` describes catalogue import sources and rules.
-- `AGENTS.md` contains development and security conventions for the Base44 application.
+For more information, see [Setting up Git Integration & Wix CLI](https://support.wix.com/en/article/velo-setting-up-git-integration-wix-cli-beta).
 
-## Current application behaviour
+## Write Velo code in your IDE
+Once your repo is set up, you can write code in it as you would in any other non-Wix project. The repo's file structure matches the [public](https://support.wix.com/en/article/velo-working-with-the-velo-sidebar#public), [backend](https://support.wix.com/en/article/velo-working-with-the-velo-sidebar#backend), and [page code](https://support.wix.com/en/article/velo-working-with-the-velo-sidebar#page-code) sections in Editor X.
 
-- Public marketplace results include listings with a `verified` status only. New and imported listings remain private drafts until the Digital Pantry verification process is completed.
-- Seller accounts can create listings and import seller-authorised catalogue data. The application records seller-union membership on seller profiles.
-- The direct Shopify catalogue importer is configured for three stores: `485dd0-2.myshopify.com`, `nsebj4-cj.myshopify.com` and `pgynix-jx.myshopify.com`. It reads catalogue data through the Shopify Admin GraphQL API and requires a separate server-side Base44 secret for each store. The presence of a configured source in code does not mean its API token has been supplied or that its catalogue has been imported.
-- CSV imports support source metadata for Shopify, Etsy, Depop, Vinted, Patreon and ACGoods. Direct API import is implemented for Shopify only; the other services require authorised exports or separately authorised integrations.
-- Organisation records and employee memberships are currently maintained within Digital Pantry. JaMail account, organisation and employment synchronisation is not implemented. Revoking a local worker membership removes that worker's listing access in this application.
-- Butter Bank is the intended source of income eligibility decisions and affordability adjustments. The Butter Bank assessment connection is not implemented; the application does not create an external assessment or invent/apply an income-based price adjustment.
-- Delivery quotes group sellers by pickup location and use the configured delivery-rate schedule. Payment processing is not configured, so checkout does not create paid orders or reserve stock.
-- UnterSous is the intended driver and delivery service. The current application records parcel and pickup information locally; it does not send orders or pickup details to the UnterSous mobile application, dispatch a driver or receive delivery-status updates.
+Learn more about [this repo's file structure](https://support.wix.com/en/article/velo-understanding-your-sites-github-repository-beta).
 
-These statements distinguish the intended Digital Pantry service model from functions currently implemented in this repository. They do not imply that JaMail, Butter Bank or UnterSous themselves do not exist.
+## Test your code with the Local Editor
+The Local Editor allows you test changes made to your site in real time. The code in your local IDE is synced with the Local Editor, so you can test your changes before committing them to your repo. You can also change the site design in the Local Editor and sync it with your IDE.
 
-## Shopify catalogue configuration
+Start the Local Editor by navigating to this repo's directory in your terminal and running `wix dev`.
 
-The direct importer uses Shopify Admin API version `2026-10`. Configure these Base44 server secrets when the corresponding store authorises access:
+For more information, see [Working with the Local Editor](https://support.wix.com/en/article/velo-working-with-the-local-editor-beta).
 
-| Shopify store | Base44 secret |
-|---|---|
-| `485dd0-2.myshopify.com` | `SHOPIFY_ADMIN_TOKEN_485DD0_2` |
-| `nsebj4-cj.myshopify.com` | `SHOPIFY_ADMIN_TOKEN_NSEBJ4_CJ` |
-| `pgynix-jx.myshopify.com` | `SHOPIFY_ADMIN_TOKEN_PGYNIX_JX` |
+## Preview and publish with the Wix CLI
+The Wix CLI is a tool that allows you to work with your site locally from your computer's terminal. You can use it to build a preview version of your site and publish it. You can also use the CLI to install [approved npm packages](https://support.wix.com/en/article/velo-working-with-npm-packages) to your site.
 
-Each token requires the `read_products` and `read_inventory` scopes. Tokens are read server-side and are not returned to the browser. Imported products are drafts; the importer does not publish products to the Shopify source store or change its inventory. See [the catalogue import guide](docs/catalog-import.md) for pagination, variant, inventory and re-import rules.
+Learn more about [working with the Wix CLI](https://support.wix.com/en/article/velo-working-with-the-wix-cli-beta).
 
-## Development
+## Invite contributors to work with you
+Git Integration & Wix CLI extends Editor X's [concurrent editing](https://support.wix.com/en/article/editor-x-about-concurrent-editing) capabilities. Invite other developers as collaborators on your [site](https://support.wix.com/en/article/inviting-people-to-contribute-to-your-site) and your [GitHub repo](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-access-to-your-personal-repositories/inviting-collaborators-to-a-personal-repository). Multiple developers can work on a site's code at once.
 
-The application uses Node.js and npm. The Base44 CLI provides the local application environment and deployment commands:
+# The Public Code Folder
+
+This folder contains the public code files for your site. These files correspond to the ones found in the [**Public**](https://support.wix.com/en/article/velo-working-with-the-velo-sidebar#public) section of the  **Public & Backend** ![image](https://user-images.githubusercontent.com/89579857/184873215-d6042ace-4d20-40f2-ad37-1b1911302f96.png) tab in the Velo sidebar. You can import code from these files into any other file on your site.
+
+Use the following syntax to import code from public files:
+```js
+import { myFunctionName } from 'public/myFileName';
+```   
+Trying to import from the relative path in your site's repo doesn't work.
+
+Learn more about [this repo's file structure](https://support.wix.com/en/article/velo-understanding-your-sites-github-repository-beta).
+
+# The Page Code Folder
+
+This folder contains code files for each of the pages on your site as well as the [masterpage.js](https://support.wix.com/en/article/velo-working-with-the-velo-sidebar#global-site) file. The code you add to these files runs when visitors open pages on your site. These files correspond to the ones found in the [**Main Pages**](https://support.wix.com/en/article/velo-working-with-the-velo-sidebar#main-pages) section of the **Page Code** ![image](https://user-images.githubusercontent.com/89579857/184645988-6d4ee6d3-34ab-45bc-b914-5779a7de0cad.png) tab in the Velo sidebar.
+
+When you add a page to your site in a Wix editor in your browser, a code file for that page gets added to your repo. The name of the file has 2 components: the name of the page that you define when you create it, and an internal ID string. The sections are separated by a period. 
+
+![image](https://user-images.githubusercontent.com/89579857/188305074-6e2ee718-13b8-435d-9c75-bcb126f35718.png)
+
+When you [add a dynamic page](https://support.wix.com/en/article/content-manager-about-dynamic-pages#adding-dynamic-pages) to your site 2 code files are added to the site's repo corresponding to the dynamic list and dynamic item pages.
+
+When you open a page's code file, you see the same sample code that appears in these code files in Wix editors in your browser.  
+
+![image](https://user-images.githubusercontent.com/89579857/184646571-1e14f166-2b86-4f21-bf57-83468251bca8.png)
+
+When you delete a page in a Wix editor in your browser, the page's corresponding code file is deleted from your repo.
+
+> **Note:**
+> * You can't create new code files for pages from your IDE. To add a file, create a new page for your site in a Wix editor in your browser, and [sync](https://support.wix.com/en/article/velo-working-with-the-local-editor-beta#sync-design-changes-to-your-ide) your site with your local IDE.
+> * Do not rename code files for pages. Wix uses these file names to associate the files with the appropriate pages on your site. If you rename a file, your code is ignored and a new code file is created for the page.
+
+Learn more about [this repo's file structure](https://support.wix.com/en/article/velo-understanding-your-sites-github-repository-beta).
+
+# Base44 App — TanStack Start
+
+A full-stack Base44 app: [TanStack Start](https://tanstack.com/start) (React 19, plain JavaScript) with file-based routes, server functions and server routes, server-rendered and hosted by Base44.
+
+## What is in the starter
+
+| Route | File |
+| --- | --- |
+| `/` | `src/routes/index.jsx` — a placeholder home page, replaced by the app's own |
+
+## Run locally
 
 ```bash
 npm ci
-base44 login
-base44 link
-base44 dev
+base44 login   # one-time per machine
+base44 link    # one-time per clone
+base44 dev     # local backend + app together
 ```
 
-Validate changes with:
+## Build and publish
 
 ```bash
-npm run lint
-npm run build
+npm run build         # -> dist/client (assets) + dist/server (the Worker)
+base44 deploy         # or publish from the Base44 builder
 ```
 
-Build and publish through the Base44 workflow:
+There is no `index.html`: the HTML document is rendered on the server from `src/routes/__root.jsx`. The build runs through the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/), so dev and build both execute server code in `workerd`.
 
-```bash
-npm run build
-base44 deploy
+## How the pieces fit
+
+* **Pages** are files in `src/routes/`. A route's `loader` runs on the server for a document request and in the browser for a client navigation; `Route.useLoaderData()` gives the component the resolved data.
+* **Server functions** (in `src/lib/server-fns.js`, created with the first one) are RPCs created with `createServerFn`. `src/start.js` runs every one of them through `authMiddleware`, which sends the visitor's token along, so `context.getBase44()` returns a client acting as that visitor and entity access rules apply. `context.getBase44().asServiceRole` bypasses them, so use it only after authenticating the caller (`.middleware([requireUser])`) and checking they may access the records involved: server functions and server routes are public endpoints anyone can call with any input. See **Server Security** in `AGENTS.md`. Call it only in handlers that need Base44: it reads the platform headers, and a handler that never calls it works without them.
+* **Secrets** are read in server code with `import { secrets } from "base44:runtime"` → `secrets.get("NAME")`, inside a handler. Never `process.env`.
+* **Server routes** (`src/routes/api/*.js`) are raw HTTP endpoints for URLs something other than the app's own code requests (webhooks, downloads, feeds); the app's pages call server functions. `src/start.js` runs every request through `base44RequestMiddleware`, so their `server.handlers` receive the same `context.getBase44()` (`({ request, params, context }) => …`).
+* **Server-only code** lives in `*.server.js` files (TanStack refuses to bundle them for the browser).
+* **Auth** is resolved client-side after hydration (`useAuth()`); the server is anonymous on a document request, so give per-user pages `ssr: false`.
+* **Sign-in and gated pages** are not wired in the starter: `src/components/auth/` holds the pages (login, register, password reset, MCP consent) and a login gate for `src/routes/_authed/`, to add when the app needs them. See **Adding Authentication** in `AGENTS.md`.
+* **AI**: TanStack AI is installed and runs on the Base44 AI gateway, with no API key and usage billed to the app's AI credits. `gatewayModel(context.getBase44())` in `src/lib/ai.server.js` builds the adapter; `AGENTS.md` has a streaming chat example (a server function plus `useChat`).
+* **Caching**: the platform caches only what a route opts into via `headers()` (`Cache-Control: public, s-maxage=…`). Everything else is served fresh.
+
+# The Backend Code Folder
+
+This folder contains the backend code files for your site. These files correspond to the ones found in the [**Backend**](https://support.wix.com/en/article/velo-working-with-the-velo-sidebar#backend) section of the **Public & Backend** 
+![image](https://user-images.githubusercontent.com/89579857/184862813-e55cdd98-b723-4d64-b73c-593eb9af21c7.png) tab in the Velo sidebar. Add the following files to this folder to include them in your site:
++ [**Web Modules:**](https://support.wix.com/en/article/velo-web-modules-calling-backend-code-from-the-frontend)  
+  These are files that allow you to expose functions in your site's backend that you can run in your frontend code. These files require a `.jsw` file extension.
+  >**Note:**  
+  >You can't change [web module permissions](https://support.wix.com/en/article/velo-about-web-module-permissions) in Wix editors when using Git Integration & Wix CLI. Instead, use the [permissions.json](#permissionsjson) file to set function permissions.
+
++ **data.js**  
+  A file for [adding data hooks](https://support.wix.com/en/article/velo-using-data-hooks) to your site's collections.
+
++ **routers.js**  
+  A file for implementing [routing and sitemap](https://support.wix.com/en/article/velo-about-routers#routing-code) functionality for your site.
+
++ **events.js**  
+  A file for implementing your site's [backend event handlers](https://support.wix.com/en/article/velo-backend-events). 
+
++ **http-functions.js**  
+  A file for implementing [HTTP endpoints](https://www.wix.com/velo/reference/wix-http-functions/introduction) that are exposed on your site.
+
++ **jobs.config**  
+  A file for [scheduling recurring jobs](https://support.wix.com/en/article/velo-scheduling-recurring-jobs). Jobs consist of other backend code that's run at regular intervals.
+  
++ **General backend files**  
+  JavaScript code files. You can import code from these files into any other backend file on your site. These files require a `.js` file extension.
+
+Use the following syntax to import code from backend files: 
+```js 
+import { myFunctionName } from 'backend/myFileName';
+```  
+Trying to import from the relative path in your site's repo doesn't work.
+
+Learn more about [this repo's file structure](https://support.wix.com/en/article/velo-understanding-your-sites-github-repository-beta).
+
+## permissions.json
+This file defines [permissions](https://support.wix.com/en/article/velo-about-web-module-permissions) for the functions in your web module files. The file contains a key, `"web-methods"`, whose value is an object that can contain keys named after the web module files in your `backend` folder. Name these keys with the following syntax: `"backend/{path to file}myFile.jsw"`. The value for each file name key is an object that can contain keys named after the functions in that file. Each function key has a value with the following format:
+```js
+"backend/myFile.jsw": {
+  "siteOwner" : {
+    "invoke" : // Boolean
+  },
+  "siteMember" : {
+    "invoke" : // Boolean
+  },
+  "anonymous" : {
+    "invoke" : // Boolean
+  }  
+}
 ```
+These values reflect the different levels of web module function permissions. You can set them using the following options:
+| |`siteOwner`|`siteMember`|`anonymous`|
+|-|-----------|------------|-----------|
+|Owner-only access| `true` | `false` | `false`|
+|Site member access| `true` | `true` | `false`|
+|Anyone can access| `true` | `true`| `true`|
 
-The Base44 deployment is separate from committing and pushing changes to this GitHub repository. A GitHub commit does not, by itself, deploy the Base44 application or import live Shopify catalogues.
+The `"web-methods"` object must also contain a `"*"` key. The value for this key defines the default permissions that are applied to any function whose permissions you don't set manually.
+
+Here is an example `permissions.json` file for a site with a backend file called `helperFunctions.jsw`. The file's functions are called `calculate`, `fetchData`, and `syncWithServer`. In this case anyone can call `calculate`, site members can call `syncWithServer`, and only site owners can call `fetchData`.
+
+```json
+{
+  "web-methods": {
+    "*": {
+      "*": {
+        "siteOwner": {
+          "invoke": true
+        },
+        "siteMember": {
+          "invoke": true
+        },
+        "anonymous": {
+          "invoke": true
+        }
+      }
+    },
+    "backend/helperFunctions.jsw": {
+      "calculate": {
+        "siteOwner": {
+          "invoke": true
+        },
+        "siteMember": {
+          "invoke": true
+        },
+        "anonymous": {
+          "invoke": true
+        }
+      },
+      "fetchData": {
+        "siteOwner": {
+          "invoke": true
+        },
+        "siteMember": {
+          "invoke": false
+        },
+        "anonymous": {
+          "invoke": false
+        }
+      },
+      "syncWithServer": {
+        "siteOwner": {
+          "invoke": true
+        },
+        "siteMember": {
+          "invoke": true
+        },
+        "anonymous": {
+          "invoke": false
+        }
+      }
+    }
+  }
+}
+```
