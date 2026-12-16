@@ -13,7 +13,7 @@ export const Route = createFileRoute("/_authed/seller/import")({
   component: ImportPage,
 });
 
-const HEADER = "title,price,category,description,provenance,stock,maker_type,maker_name,maker_compensation,is_on_demand,lead_time_days,image_url";
+const HEADER = "title,price,category,description,provenance,stock,maker_type,organisation_id,maker_name,maker_compensation,is_on_demand,lead_time_days,image_url";
 
 function normalizeHeader(value) {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -100,6 +100,7 @@ function parseCsv(text) {
       provenance: column("provenance", "materials", "productmaterials", "madefrom"),
       stock: stockRaw === "" ? (is_on_demand === true ? 0 : Number.NaN) : Number(stockRaw),
       maker_type: column("makertype", "madeby") || "self",
+      organisation_id: column("organisationid", "orgid") || undefined,
       maker_name: column("makername", "vendor", "seller", "shopname") || undefined,
       maker_compensation_cents: compensationCentsRaw !== ""
         ? Number(compensationCentsRaw)
@@ -113,7 +114,7 @@ function parseCsv(text) {
   });
 }
 
-function rowErrors(row) {
+function rowErrors(row, defaultOrganisationId = "") {
   const errors = [];
   const validMaker = Object.prototype.hasOwnProperty.call(MAKER_TYPES, row.maker_type);
   const validOnDemand = typeof row.is_on_demand === "boolean";
@@ -134,6 +135,7 @@ function rowErrors(row) {
   if (!row.category.trim()) errors.push("category");
   if (!row.description.trim()) errors.push("description");
   if (!validMaker) errors.push("maker type");
+  if (row.maker_type === "organisation" && !row.organisation_id && !defaultOrganisationId) errors.push("organisation ID");
   if (!validOnDemand) errors.push("made-to-order flag");
   if (!validStock) errors.push("stock or made-to-order lead time");
   if (!validLeadTime) errors.push("lead time");
@@ -142,8 +144,8 @@ function rowErrors(row) {
   return errors;
 }
 
-function isValidRow(row) {
-  return rowErrors(row).length === 0;
+function isValidRow(row, defaultOrganisationId = "") {
+  return rowErrors(row, defaultOrganisationId).length === 0;
 }
 
 function ImportPage() {
@@ -177,8 +179,8 @@ function ImportPage() {
     }
   })();
   const rows = parsed.rows;
-  const invalidRows = rows.filter((row) => !isValidRow(row));
-  const validRows = rows.filter(isValidRow);
+  const invalidRows = rows.filter((row) => !isValidRow(row, organisationId));
+  const validRows = rows.filter((row) => isValidRow(row, organisationId));
 
   const loadFile = async (event) => {
     const file = event.target.files?.[0];
@@ -208,7 +210,7 @@ function ImportPage() {
           data: {
             rows: validRows.slice(start, start + 50).map((row) => ({
               ...row,
-              organisation_id: organisationId || undefined,
+              organisation_id: row.organisation_id || organisationId || undefined,
             })),
           },
         });
@@ -267,7 +269,7 @@ function ImportPage() {
               ))}
             </select>
             <p className="mt-1.5 text-xs text-muted-foreground">
-              The selected organisation is applied to every imported listing. Choices that are not currently eligible remain disabled.
+              The selected organisation is the default for rows without an organisation_id column. A row-level organisation_id takes precedence; every organisation must be active and the importing account must hold an active membership.
             </p>
           </div>
         )}
@@ -310,9 +312,9 @@ function ImportPage() {
             <p className="font-semibold">{validRows.length} valid rows · {invalidRows.length} invalid rows</p>
             <ul className="mt-2 space-y-1 text-muted-foreground">
               {rows.slice(0, 5).map((row, index) => (
-                <li key={index} className={isValidRow(row) ? "" : "text-destructive"}>
+                <li key={index} className={isValidRow(row, organisationId) ? "" : "text-destructive"}>
                   {row.title || `Row ${index + 1}`} · {Number.isFinite(row.price_cents) ? (row.price_cents / 100).toFixed(2) : "invalid price"} · {row.category || "no category"}
-                  {!isValidRow(row) ? ` · missing/invalid: ${rowErrors(row).join(", ")}` : ""}
+                  {!isValidRow(row, organisationId) ? ` · missing/invalid: ${rowErrors(row, organisationId).join(", ")}` : ""}
                 </li>
               ))}
               {rows.length > 5 && <li>and {rows.length - 5} more…</li>}

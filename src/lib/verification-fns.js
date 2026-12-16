@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
+import { resolveOrganisation } from "@/lib/server-fns";
 
 export const submitProductForVerification = createServerFn({ method: "POST" })
   .middleware([requireUser])
@@ -11,6 +12,9 @@ export const submitProductForVerification = createServerFn({ method: "POST" })
     if (!product) throw Object.assign(new Error("Listing not found."), { status: 404 });
     if (product.created_by_id !== context.user.id) {
       throw Object.assign(new Error("Only the seller who created this listing can submit it."), { status: 403 });
+    }
+    if (product.organisation_id) {
+      await resolveOrganisation(context.getBase44(), context.user, product.organisation_id);
     }
     if (product.verification_status !== "draft" && product.verification_status !== "rejected") {
       throw Object.assign(new Error("This listing cannot be submitted from its current status."), { status: 409 });

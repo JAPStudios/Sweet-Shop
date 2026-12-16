@@ -77,8 +77,8 @@ function OrganisationPage() {
   const organisation = state?.organisation ?? null;
   const canManage = !!state?.canManage;
   const canListForOrganisation = !!state?.membership &&
-    organisation?.status === "active" &&
-    (state.membership.role !== "worker" || !!state.membership.jamail_verified);
+    state.membership.status === "active" &&
+    organisation?.status === "active";
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-12">
@@ -93,9 +93,10 @@ function OrganisationPage() {
         <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-primary/70" />
         <p className="text-xs leading-relaxed text-muted-foreground">
           JaMail is not connected. This page stores organisation and employee-membership records in Digital
-          Pantry; those records are not a live JaMail identity or employment verification. Organisation listings
-          remain blocked until the required verification states are recorded. Revoking a membership removes that
-          worker's ability to create or edit listings on the organisation's behalf.
+          Pantry; those records are not live JaMail identity or employment verification. Organisation listings
+          remain blocked while the organisation is pending. Once the organisation is active, its owner-granted
+          active memberships control which employee accounts can list on its behalf. Revoking a membership
+          removes that worker's ability to create or edit organisation listings.
         </p>
       </div>
 

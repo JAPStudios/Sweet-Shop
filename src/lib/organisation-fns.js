@@ -23,15 +23,13 @@ export const getMyMemberships = createServerFn({ method: "GET" })
       withActiveMemberships(rows).map(async (row) => {
         const organisation = await asUser.entities.Organisation.get(row.organisation_id).catch(() => null);
         if (!organisation) return null;
-        const jamailVerified = !!row.jamail_verified;
         return {
           id: row.id,
           organisation_id: row.organisation_id,
           organisation_name: organisation.name ?? row.organisation_name,
           organisation_status: organisation.status,
           role: row.role,
-          jamail_verified: jamailVerified,
-          can_list: organisation.status === "active" && (row.role !== "worker" || jamailVerified),
+          can_list: organisation.status === "active",
         };
       }),
     );

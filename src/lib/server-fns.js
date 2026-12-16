@@ -123,7 +123,7 @@ export const saveSellerProfile = createServerFn({ method: "POST" })
 
 // A worker may list on behalf of their employer only while that membership is
 // active, so revoking a membership ends their ability to create or edit those listings.
-const resolveOrganisation = async (asUser, user, organisationId) => {
+export const resolveOrganisation = async (asUser, user, organisationId) => {
   if (!organisationId) return null;
   const email = String(user.email ?? "").trim().toLowerCase();
   const memberships = await asUser.entities.OrganisationMember.filter({
@@ -142,12 +142,6 @@ const resolveOrganisation = async (asUser, user, organisationId) => {
   if (!organisation || organisation.status !== "active") {
     throw Object.assign(
       new Error("Digital Pantry's records do not mark that organisation as active, so it cannot publish listings."),
-      { status: 403 },
-    );
-  }
-  if (membership.role === "worker" && !membership.jamail_verified) {
-    throw Object.assign(
-      new Error("Digital Pantry's records do not mark this worker's JaMail verification as complete, so the worker cannot list on the organisation's behalf."),
       { status: 403 },
     );
   }
@@ -176,6 +170,9 @@ const enforceListingRules = (schema) =>
   schema.superRefine((data, ctx) => {
     if (data.maker_type === "incarcerated_artisan" && (!data.maker_compensation_cents || data.maker_compensation_cents <= 0)) {
       ctx.addIssue({ code: "custom", path: ["maker_compensation_cents"], message: "A positive maker compensation rate is required for incarcerated-artisan listings." });
+    }
+    if (data.maker_type === "organisation" && !data.organisation_id) {
+      ctx.addIssue({ code: "custom", path: ["organisation_id"], message: "Select the organisation that is listing these goods." });
     }
     if (data.is_on_demand) {
       if (!data.lead_time_days || data.lead_time_days < 1) {
@@ -241,7 +238,14 @@ export const updateProduct = createServerFn({ method: "POST" })
     if (!profile) {
       throw Object.assign(new Error("Create your shop before editing goods."), { status: 400 });
     }
-    const organisation = await resolveOrganisation(asUser, context.user, data.organisation_id);
+    const requestedOrganisationId = data.organisation_id ?? product.organisation_id ?? "";
+    if (product.organisation_id && requestedOrganisationId !== product.organisation_id) {
+      throw Object.assign(
+        new Error("An organisation listing cannot be transferred to another seller account through the edit form."),
+        { status: 403 },
+      );
+    }
+    const organisation = await resolveOrganisation(asUser, context.user, requestedOrganisationId);
     const { product_id, ...fields } = data;
     const update = Object.fromEntries(
       Object.entries(fields).filter(([, value]) => value !== undefined),
