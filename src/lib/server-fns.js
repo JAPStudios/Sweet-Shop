@@ -171,6 +171,9 @@ const enforceListingRules = (schema) =>
     if (data.maker_type === "incarcerated_artisan" && (!data.maker_compensation_cents || data.maker_compensation_cents <= 0)) {
       ctx.addIssue({ code: "custom", path: ["maker_compensation_cents"], message: "A positive maker compensation rate is required for incarcerated-artisan listings." });
     }
+    if (data.maker_type === "organisation" && !data.organisation_id) {
+      ctx.addIssue({ code: "custom", path: ["organisation_id"], message: "Select the organisation that is listing these goods." });
+    }
     if (data.is_on_demand) {
       if (!data.lead_time_days || data.lead_time_days < 1) {
         ctx.addIssue({ code: "custom", path: ["lead_time_days"], message: "Enter the maker's stated lead time." });
