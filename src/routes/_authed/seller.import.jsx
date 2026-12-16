@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { PlugZap } from "lucide-react";
 import { importProducts } from "@/lib/server-fns";
+import { getMyMemberships } from "@/lib/organisation-fns";
 import { CATEGORIES, MAKER_TYPES } from "@/lib/catalog";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -147,10 +148,27 @@ function isValidRow(row) {
 
 function ImportPage() {
   const run = useServerFn(importProducts);
+  const loadMemberships = useServerFn(getMyMemberships);
+  const [memberships, setMemberships] = useState([]);
+  const [organisationId, setOrganisationId] = useState("");
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  useEffect(() => {
+    let active = true;
+    loadMemberships()
+      .then((result) => {
+        if (active) setMemberships(result.memberships ?? []);
+      })
+      .catch(() => {
+        if (active) setMemberships([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [loadMemberships]);
+
   const parsed = (() => {
     try {
       return { rows: parseCsv(text), error: "" };
@@ -186,7 +204,14 @@ function ImportPage() {
     let imported = 0;
     try {
       for (let start = 0; start < validRows.length; start += 50) {
-        const result = await run({ data: { rows: validRows.slice(start, start + 50) } });
+        const result = await run({
+          data: {
+            rows: validRows.slice(start, start + 50).map((row) => ({
+              ...row,
+              organisation_id: organisationId || undefined,
+            })),
+          },
+        });
         imported += result.imported;
       }
       setMessage(`${imported} listings imported as private drafts. Submit them for verification when ready.`);
@@ -223,6 +248,29 @@ function ImportPage() {
       </div>
 
       <div className="sweet-card mt-6 p-6">
+        {memberships.length > 0 && (
+          <div className="mb-5">
+            <label htmlFor="import-organisation" className="text-sm font-medium">
+              Import listings on behalf of
+            </label>
+            <select
+              id="import-organisation"
+              value={organisationId}
+              onChange={(event) => setOrganisationId(event.target.value)}
+              className="mt-2 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+            >
+              <option value="">Your own shop</option>
+              {memberships.map((membership) => (
+                <option key={membership.id} value={membership.organisation_id} disabled={!membership.can_list}>
+                  {membership.organisation_name}{membership.can_list ? "" : " — pending verification"}
+                </option>
+              ))}
+            </select>
+            <p className="mt-1.5 text-xs text-muted-foreground">
+              The selected organisation is applied to every imported listing. Choices that are not currently eligible remain disabled.
+            </p>
+          </div>
+        )}
         <label htmlFor="csv" className="text-sm font-medium">
           CSV columns
         </label>

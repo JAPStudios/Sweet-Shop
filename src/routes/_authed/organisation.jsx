@@ -76,6 +76,9 @@ function OrganisationPage() {
 
   const organisation = state?.organisation ?? null;
   const canManage = !!state?.canManage;
+  const canListForOrganisation = !!state?.membership &&
+    organisation?.status === "active" &&
+    (state.membership.role !== "worker" || !!state.membership.jamail_verified);
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-12">
@@ -89,9 +92,10 @@ function OrganisationPage() {
       <div className="mt-6 flex items-start gap-3 rounded-2xl bg-muted/70 p-4">
         <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-primary/70" />
         <p className="text-xs leading-relaxed text-muted-foreground">
-          JaMail is not connected, so no worker's identity or employment has been confirmed by JaMail and the
-          organisation stays pending verification. Memberships recorded here are enforced by this app: a revoked
-          worker can no longer create or edit listings on the organisation's behalf.
+          JaMail is not connected. This page stores organisation and employee-membership records in Digital
+          Pantry; those records are not a live JaMail identity or employment verification. Organisation listings
+          remain blocked until the required verification states are recorded. Revoking a membership removes that
+          worker's ability to create or edit listings on the organisation's behalf.
         </p>
       </div>
 
@@ -112,10 +116,10 @@ function OrganisationPage() {
               </div>
               <span className="rounded-full bg-[hsl(38_92%_88%)] px-3 py-1 text-xs font-semibold text-[hsl(28_45%_28%)]">
                 {organisation.status === "active"
-                  ? "Verified by JaMail"
+                  ? "Active in Digital Pantry"
                   : organisation.status === "suspended"
                     ? "Suspended"
-                    : "Pending JaMail verification"}
+                    : "Pending verification"}
               </span>
             </div>
 
@@ -139,10 +143,16 @@ function OrganisationPage() {
           ) : (
             <section className="sweet-card mt-6 p-6 sm:p-8">
               <h2 className="font-heading text-xl">Your membership</h2>
-              {state.membership ? (
+              {state.membership && canListForOrganisation ? (
                 <p className="mt-2 text-sm text-muted-foreground">
                   You are recorded as {state.membership.role === "owner" ? "the owner" : "a worker"} of{" "}
-                  {organisation.name}. You can list goods on its behalf from the listing form.
+                  {organisation.name}. The organisation is active and your membership meets the current listing checks.
+                </p>
+              ) : state.membership ? (
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Your membership is recorded, but this organisation is not active for listing. The required
+                  organisation and, where applicable, worker verification must be recorded before goods can be
+                  listed on its behalf.
                 </p>
               ) : (
                 <p className="mt-2 text-sm text-muted-foreground">

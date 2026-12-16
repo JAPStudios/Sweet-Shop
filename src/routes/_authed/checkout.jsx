@@ -99,7 +99,7 @@ function CheckoutPage() {
           <div className="mt-8 border-t border-border/60 pt-6">
             <h2 className="font-heading text-xl">Payment is not configured</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Wix Payments is the selected provider. Base44 currently reports that its Wix Payments connection is unavailable for this account or country. This status does not establish that Wix Payments is unsupported in the United States. Until a payment can be confirmed, checkout stays closed.
+              Payment processing is not configured in Digital Pantry. No payment provider is connected to this checkout flow, so an order cannot be paid for or confirmed. Checkout remains closed until payment collection and order processing are implemented and tested.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               No order is created, no stock is reserved and no parcel is passed to a seller from this screen. Nothing

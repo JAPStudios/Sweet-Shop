@@ -13,20 +13,29 @@ export const getMyMemberships = createServerFn({ method: "GET" })
   .handler(async ({ context }) => {
     const email = normaliseEmail(context.user.email);
     if (!email) return { memberships: [] };
-    const rows = await context.getBase44().entities.OrganisationMember.filter(
+    const asUser = context.getBase44();
+    const rows = await asUser.entities.OrganisationMember.filter(
       { worker_email: email },
       "created_date",
       50,
     );
-    return {
-      memberships: withActiveMemberships(rows).map((row) => ({
-        id: row.id,
-        organisation_id: row.organisation_id,
-        organisation_name: row.organisation_name,
-        role: row.role,
-        jamail_verified: !!row.jamail_verified,
-      })),
-    };
+    const memberships = await Promise.all(
+      withActiveMemberships(rows).map(async (row) => {
+        const organisation = await asUser.entities.Organisation.get(row.organisation_id).catch(() => null);
+        if (!organisation) return null;
+        const jamailVerified = !!row.jamail_verified;
+        return {
+          id: row.id,
+          organisation_id: row.organisation_id,
+          organisation_name: organisation.name ?? row.organisation_name,
+          organisation_status: organisation.status,
+          role: row.role,
+          jamail_verified: jamailVerified,
+          can_list: organisation.status === "active" && (row.role !== "worker" || jamailVerified),
+        };
+      }),
+    );
+    return { memberships: memberships.filter(Boolean) };
   });
 
 // The organisation account page: an owner sees the worker roster, a worker sees
