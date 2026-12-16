@@ -115,7 +115,7 @@ export const createOrder = createServerFn({ method: "POST" })
   .handler(async () => {
     throw Object.assign(
       new Error(
-        "Checkout is closed: Base44 currently reports that its Wix Payments connection is unavailable for this account or country. No payment can be confirmed, so no order was created, no stock was reserved and no parcel was passed to a seller.",
+        "Checkout is closed because payment processing is not configured in Digital Pantry. No payment can be confirmed, so no order is created, no stock is reserved and no parcel is passed to a seller.",
       ),
       { status: 503 },
     );
