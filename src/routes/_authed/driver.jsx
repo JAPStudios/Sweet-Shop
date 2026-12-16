@@ -164,8 +164,8 @@ function DriverPage() {
               </p>
               <div className="flex flex-wrap gap-2">
                 <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">
-                  UnterSous mobile-application handoff is not connected. This console records parcel status; it
-                  does not dispatch drivers.
+                  This console does not yet send orders or pickup details from Sweet Shop: Digital Pantry to the
+                  UnterSous mobile application. It records parcel status locally; it does not dispatch drivers.
                 </p>
                 <Button className="rounded-full" disabled={selected.length === 0 || busy} onClick={runCollect}>
                   <Truck className="mr-1.5 h-4 w-4" /> Mark collected

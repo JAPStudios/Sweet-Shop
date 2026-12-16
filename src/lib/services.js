@@ -31,7 +31,7 @@ export const EXTERNAL_SERVICES = [
     role: "Drivers use the UnterSous mobile application to collect sellers’ packaged orders and deliver them. A multi-seller order requires collection from each seller; sellers at the same pickup location are grouped for delivery pricing.",
     requires: [],
     endpoints: [
-      "The mobile-application handoff and delivery-status connection are not implemented.",
+      "Sweet Shop: Digital Pantry does not yet send orders or pickup details to the UnterSous mobile application or receive delivery-status updates from it.",
     ],
     meanwhile:
       "The current pickup board can group parcels by pickup location and record collection and delivery manually. It does not open the UnterSous mobile application, dispatch a run or assign a driver.",
