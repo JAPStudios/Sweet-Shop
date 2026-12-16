@@ -312,9 +312,9 @@ function ImportPage() {
             <p className="font-semibold">{validRows.length} valid rows · {invalidRows.length} invalid rows</p>
             <ul className="mt-2 space-y-1 text-muted-foreground">
               {rows.slice(0, 5).map((row, index) => (
-                <li key={index} className={isValidRow(row) ? "" : "text-destructive"}>
+                <li key={index} className={isValidRow(row, organisationId) ? "" : "text-destructive"}>
                   {row.title || `Row ${index + 1}`} · {Number.isFinite(row.price_cents) ? (row.price_cents / 100).toFixed(2) : "invalid price"} · {row.category || "no category"}
-                  {!isValidRow(row) ? ` · missing/invalid: ${rowErrors(row).join(", ")}` : ""}
+                  {!isValidRow(row, organisationId) ? ` · missing/invalid: ${rowErrors(row, organisationId).join(", ")}` : ""}
                 </li>
               ))}
               {rows.length > 5 && <li>and {rows.length - 5} more…</li>}
