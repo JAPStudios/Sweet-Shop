@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { PlugZap } from "lucide-react";
 import { importProducts } from "@/lib/server-fns";
+import { getShopifyImportSources, importShopifyCatalog } from "@/lib/shopify-import-fns";
+import { useAuth } from "@/lib/AuthContext";
 import { getMyMemberships } from "@/lib/organisation-fns";
 import { CATEGORIES, MAKER_TYPES } from "@/lib/catalog";
 import { Button } from "@/components/ui/button";
@@ -13,10 +15,30 @@ export const Route = createFileRoute("/_authed/seller/import")({
   component: ImportPage,
 });
 
-const HEADER = "title,price,category,description,provenance,stock,maker_type,organisation_id,maker_name,maker_compensation,is_on_demand,lead_time_days,image_url";
+const HEADER = "title,price,category,description,provenance,stock,maker_type,organisation_id,maker_name,maker_compensation,is_on_demand,lead_time_days,image_url,source_platform,source_store_domain,source_product_id,source_variant_id,source_variant_label,source_product_url,source_sku,source_vendor,source_tags,source_currency";
 
 function normalizeHeader(value) {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function inferSourceDomain(value) {
+  try {
+    return new URL(value).hostname.toLowerCase().replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
+function inferSourcePlatform(value) {
+  const host = inferSourceDomain(value);
+  if (!host) return "";
+  if (host.endsWith(".myshopify.com") || host === "shopify.com" || host.endsWith(".shopify.com")) return "shopify";
+  if (host === "etsy.com" || host.endsWith(".etsy.com")) return "etsy";
+  if (host === "depop.com" || host.endsWith(".depop.com")) return "depop";
+  if (host === "vinted.com" || host.endsWith(".vinted.com")) return "vinted";
+  if (host === "patreon.com" || host.endsWith(".patreon.com")) return "patreon";
+  if (host === "acggoods.com" || host.endsWith(".acggoods.com")) return "acg_goods";
+  return "other";
 }
 
 function parseCsvRecords(text) {
@@ -110,6 +132,16 @@ function parseCsv(text) {
         ? undefined
         : Number(column("leadtimedays", "leadtime", "processingdays")),
       image_url: column("imageurl", "imagesrc", "image", "image1", "photo", "primaryimage", "productimageurl") || undefined,
+      source_platform: column("sourceplatform", "platform", "marketplace").toLowerCase() || inferSourcePlatform(column("sourceproducturl", "producturl", "listingurl", "url", "permalink", "link")) || undefined,
+      source_store_domain: column("sourcestoredomain", "storedomain") || inferSourceDomain(column("sourceproducturl", "producturl", "listingurl", "url", "permalink", "link")) || undefined,
+      source_product_id: column("sourceproductid", "externalproductid", "listingid", "externalid") || undefined,
+      source_variant_id: column("sourcevariantid", "externalvariantid", "variantid") || undefined,
+      source_variant_label: column("sourcevariantlabel", "varianttitle", "variant") || undefined,
+      source_product_url: column("sourceproducturl", "producturl", "listingurl", "url", "permalink", "link") || undefined,
+      source_sku: column("sourcesku", "sku", "variantsku") || undefined,
+      source_vendor: column("sourcevendor", "vendor", "brand") || undefined,
+      source_tags: column("sourcetags", "tags", "producttags").split(/[;,|]/).map((tag) => tag.trim()).filter(Boolean).slice(0, 50),
+      source_currency: column("sourcecurrency", "currency").toUpperCase() || undefined,
     };
   });
 }
@@ -130,6 +162,17 @@ function rowErrors(row, defaultOrganisationId = "") {
   const validCompensation = validCompensationValue && (row.maker_type !== "incarcerated_artisan" ||
     (Number.isInteger(row.maker_compensation_cents) && row.maker_compensation_cents > 0));
 
+  const validSourcePlatform = !row.source_platform ||
+    ["shopify", "etsy", "depop", "vinted", "patreon", "acg_goods", "other"].includes(row.source_platform);
+  if (!validSourcePlatform) errors.push("source platform");
+  if (row.source_currency && row.source_currency !== "USD") errors.push("source currency must be USD");
+  if (row.source_product_url) {
+    try {
+      if (new URL(row.source_product_url).protocol !== "https:") errors.push("source product URL must use HTTPS");
+    } catch {
+      errors.push("source product URL");
+    }
+  }
   if (!row.title.trim()) errors.push("title");
   if (!Number.isInteger(row.price_cents) || row.price_cents < 0) errors.push("price");
   if (!row.category.trim()) errors.push("category");
@@ -151,6 +194,17 @@ function isValidRow(row, defaultOrganisationId = "") {
 function ImportPage() {
   const run = useServerFn(importProducts);
   const loadMemberships = useServerFn(getMyMemberships);
+  const loadShopifySources = useServerFn(getShopifyImportSources);
+  const importShopify = useServerFn(importShopifyCatalog);
+  const { user } = useAuth();
+  const [shopifySources, setShopifySources] = useState([]);
+  const [shopifySourceKey, setShopifySourceKey] = useState("");
+  const [shopifyAfter, setShopifyAfter] = useState("");
+  const [shopifyBusy, setShopifyBusy] = useState(false);
+  const [shopifyResult, setShopifyResult] = useState(null);
+  const [shopifyMessage, setShopifyMessage] = useState("");
+  const [shopifyError, setShopifyError] = useState("");
+  const selectedShopifySource = shopifySources.find((source) => source.key === shopifySourceKey);
   const [memberships, setMemberships] = useState([]);
   const [organisationId, setOrganisationId] = useState("");
   const [text, setText] = useState("");
@@ -170,6 +224,49 @@ function ImportPage() {
       active = false;
     };
   }, [loadMemberships]);
+
+  useEffect(() => {
+    if (user?.role !== "admin") return undefined;
+    let active = true;
+    loadShopifySources()
+      .then((result) => {
+        if (!active) return;
+        const sources = result.sources ?? [];
+        setShopifySources(sources);
+        setShopifySourceKey((current) => current || sources[0]?.key || "");
+      })
+      .catch((err) => {
+        if (active) setShopifyError(err?.message || "Shopify source status could not be loaded.");
+      });
+    return () => {
+      active = false;
+    };
+  }, [loadShopifySources, user?.role]);
+
+  const submitShopifyImport = async () => {
+    setShopifyBusy(true);
+    setShopifyError("");
+    setShopifyMessage("");
+    try {
+      const result = await importShopify({
+        data: {
+          source_key: shopifySourceKey,
+          organisation_id: organisationId || undefined,
+          after: shopifyAfter || undefined,
+        },
+      });
+      setShopifyResult(result);
+      setShopifyAfter(result.next_cursor || "");
+      setShopifyMessage(
+        result.imported + " new listings imported; " + result.updated +
+        " existing drafts refreshed. All new listings remain private pending verification.",
+      );
+    } catch (err) {
+      setShopifyError(err?.message || "The Shopify catalogue import failed.");
+    } finally {
+      setShopifyBusy(false);
+    }
+  };
 
   const parsed = (() => {
     try {
@@ -204,6 +301,8 @@ function ImportPage() {
     setError("");
     setMessage("");
     let imported = 0;
+    let updated = 0;
+    let skipped = 0;
     try {
       for (let start = 0; start < validRows.length; start += 50) {
         const result = await run({
@@ -214,9 +313,11 @@ function ImportPage() {
             })),
           },
         });
-        imported += result.imported;
+        imported += result.imported ?? 0;
+        updated += result.updated ?? 0;
+        skipped += result.skipped ?? 0;
       }
-      setMessage(`${imported} listings imported as private drafts. Submit them for verification when ready.`);
+      setMessage(`${imported} new listings imported, ${updated} existing drafts refreshed and ${skipped} reviewed or other-seller listings left unchanged. New listings remain private until verification.`);
       setText("");
     } catch (err) {
       const detail = err?.message || "The import failed. Check the rows and try again.";
@@ -242,12 +343,81 @@ function ImportPage() {
 
       <div className="mt-8 rounded-2xl border border-dashed border-primary/30 bg-white/60 p-5">
         <p className="flex items-center gap-2 text-sm font-medium">
-          <PlugZap className="h-4 w-4 text-primary/70" /> Direct source connections are not configured
+          <PlugZap className="h-4 w-4 text-primary/70" /> Store catalogue imports
         </p>
         <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-          This importer accepts CSV data mapped to the column order below. It does not claim to connect to or synchronise external storefronts or other services.
+          Direct Shopify catalogue import is available for the three listed Shopify stores when their Admin API tokens are configured. Other marketplaces are not connected directly; import only seller-authorised product CSVs where the source service provides them. ACGGoods is not scraped.
         </p>
       </div>
+      {user?.role === "admin" && (
+        <section className="sweet-card mt-6 p-6">
+          <h2 className="font-heading text-xl">Import from Shopify</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Import active products from the connected Shopify stores. Each available variant becomes its own Digital Pantry draft listing so its price and tracked stock remain distinct. The import does not change the source store or publish listings here.
+          </p>
+          {memberships.length > 0 && (
+            <div className="mt-5">
+              <label htmlFor="shopify-organisation" className="block text-sm font-medium">List on behalf of</label>
+              <select
+                id="shopify-organisation"
+                value={organisationId}
+                onChange={(event) => setOrganisationId(event.target.value)}
+                className="mt-2 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+              >
+                <option value="">Your own shop</option>
+                {memberships.map((membership) => (
+                  <option key={membership.id} value={membership.organisation_id} disabled={!membership.can_list}>
+                    {membership.organisation_name}{membership.can_list ? "" : " — pending verification"}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+          <label htmlFor="shopify-source" className="mt-5 block text-sm font-medium">Source store</label>
+          <select
+            id="shopify-source"
+            value={shopifySourceKey}
+            onChange={(event) => {
+              setShopifySourceKey(event.target.value);
+              setShopifyAfter("");
+              setShopifyResult(null);
+              setShopifyMessage("");
+              setShopifyError("");
+            }}
+            className="mt-2 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+          >
+            {shopifySources.map((source) => (
+              <option key={source.key} value={source.key}>{source.label}</option>
+            ))}
+          </select>
+          {selectedShopifySource ? (
+            <p className="mt-2 text-xs text-muted-foreground">
+              {selectedShopifySource.configured
+                ? "Admin API token configured."
+                : "Missing Base44 secret: " + selectedShopifySource.secret_name + ". Required scopes: read_products and read_inventory."}
+            </p>
+          ) : (
+            <p className="mt-2 text-xs text-muted-foreground">Loading configured Shopify stores…</p>
+          )}
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            Only USD products with available variants and positive tracked inventory are imported. Products with more than 20 variants are deferred. Re-imports refresh this seller's drafts or rejected listings; verified listings and listings in review are left unchanged. Every new listing remains private pending product verification.
+          </p>
+          <Button
+            onClick={submitShopifyImport}
+            disabled={shopifyBusy || !selectedShopifySource?.configured || !shopifySourceKey}
+            className="mt-5 rounded-full"
+          >
+            {shopifyBusy ? "Importing…" : shopifyAfter ? "Import next batch" : "Import products"}
+          </Button>
+          {shopifyMessage && <p className="mt-4 rounded-xl bg-secondary/70 p-3 text-sm">{shopifyMessage}</p>}
+          {shopifyError && <p className="mt-4 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">{shopifyError}</p>}
+          {shopifyResult && (
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+              {shopifyResult.products_scanned} source products scanned; {shopifyResult.variants_ready} available variants found; {shopifyResult.imported} new listings created; {shopifyResult.updated} drafts refreshed; {shopifyResult.skipped_out_of_stock_or_unavailable} unavailable or untracked variants skipped; {shopifyResult.skipped_products_with_more_than_20_variants} products with more than 20 variants deferred; {shopifyResult.skipped_already_verified_or_in_review + shopifyResult.skipped_owned_by_another_seller} existing listings left unchanged.
+            </p>
+          )}
+        </section>
+      )}
 
       <div className="sweet-card mt-6 p-6">
         {memberships.length > 0 && (
