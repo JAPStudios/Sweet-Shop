@@ -207,7 +207,7 @@ export const createProduct = createServerFn({ method: "POST" })
       organisation_name: organisation?.name ?? "",
       source: data.source ?? "native",
       seller_id: context.user.id,
-      seller_name: profile.shop_name,
+      seller_name: organisation?.name ?? profile.shop_name,
       verification_status: "draft",
       test_completed: false,
       legitimacy_confirmed: false,
@@ -255,7 +255,7 @@ export const updateProduct = createServerFn({ method: "POST" })
     update.lead_time_days = fields.is_on_demand ? fields.lead_time_days : 0;
     update.source = product.source ?? "native";
     update.seller_id = context.user.id;
-    update.seller_name = profile.shop_name;
+    update.seller_name = organisation?.name ?? profile.shop_name;
     update.verification_status = "draft";
     update.test_completed = false;
     update.legitimacy_confirmed = false;
@@ -293,7 +293,7 @@ export const importProducts = createServerFn({ method: "POST" })
           organisation_id: organisation?.id ?? "",
           organisation_name: organisation?.name ?? "",
           seller_id: context.user.id,
-          seller_name: profile.shop_name,
+          seller_name: organisation?.name ?? profile.shop_name,
           verification_status: "draft",
           source: "imported",
           test_completed: false,
