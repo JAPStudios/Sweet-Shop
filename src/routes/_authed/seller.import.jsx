@@ -130,6 +130,14 @@ function rowErrors(row, defaultOrganisationId = "") {
   const validCompensation = validCompensationValue && (row.maker_type !== "incarcerated_artisan" ||
     (Number.isInteger(row.maker_compensation_cents) && row.maker_compensation_cents > 0));
 
+  if (row.source_currency && row.source_currency !== "USD") errors.push("source currency must be USD");
+  if (row.source_product_url) {
+    try {
+      if (new URL(row.source_product_url).protocol !== "https:") errors.push("source product URL must use HTTPS");
+    } catch {
+      errors.push("source product URL");
+    }
+  }
   if (!row.title.trim()) errors.push("title");
   if (!Number.isInteger(row.price_cents) || row.price_cents < 0) errors.push("price");
   if (!row.category.trim()) errors.push("category");
@@ -204,6 +212,8 @@ function ImportPage() {
     setError("");
     setMessage("");
     let imported = 0;
+    let updated = 0;
+    let skipped = 0;
     try {
       for (let start = 0; start < validRows.length; start += 50) {
         const result = await run({
@@ -214,9 +224,11 @@ function ImportPage() {
             })),
           },
         });
-        imported += result.imported;
+        imported += result.imported ?? 0;
+        updated += result.updated ?? 0;
+        skipped += result.skipped ?? 0;
       }
-      setMessage(`${imported} listings imported as private drafts. Submit them for verification when ready.`);
+      setMessage(`${imported} new listings imported, ${updated} existing drafts refreshed and ${skipped} reviewed or other-seller listings left unchanged. New listings remain private until verification.`);
       setText("");
     } catch (err) {
       const detail = err?.message || "The import failed. Check the rows and try again.";

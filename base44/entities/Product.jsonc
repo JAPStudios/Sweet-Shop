@@ -125,6 +125,53 @@
         "blue"
       ]
     },
+    "source_platform": {
+      "type": "string",
+      "description": "External marketplace or storefront from which this listing was imported."
+    },
+    "source_store_domain": {
+      "type": "string",
+      "description": "Original seller storefront domain; used to identify and update imported listings."
+    },
+    "source_product_id": {
+      "type": "string",
+      "description": "Original product or listing identifier from the source storefront."
+    },
+    "source_variant_id": {
+      "type": "string",
+      "description": "Original product variant identifier, when the source supports variants."
+    },
+    "source_variant_label": {
+      "type": "string",
+      "description": "Original variant option label, such as size or colour."
+    },
+    "source_product_url": {
+      "type": "string",
+      "description": "Canonical URL of the original source product or listing."
+    },
+    "source_sku": {
+      "type": "string",
+      "description": "Seller SKU from the original storefront."
+    },
+    "source_vendor": {
+      "type": "string",
+      "description": "Brand or vendor value from the original storefront."
+    },
+    "source_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_currency": {
+      "type": "string",
+      "description": "Currency used by the source listing."
+    },
+    "source_last_synced_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Most recent successful import or refresh from the source storefront."
+    },
     "test_completed": {
       "type": "boolean",
       "default": false,

@@ -275,7 +275,22 @@ export const importProducts = createServerFn({ method: "POST" })
   .middleware([requireUser])
   .validator(
     z.object({
-      rows: z.array(enforceListingRules(listingFields.omit({ source: true }))).min(1).max(50),
+      rows: z.array(
+        enforceListingRules(
+          listingFields.omit({ source: true }).extend({
+            source_platform: z.enum(["shopify", "etsy", "depop", "vinted", "patreon", "acg_goods", "other"]).optional(),
+            source_store_domain: z.string().max(255).optional(),
+            source_product_id: z.string().max(200).optional(),
+            source_variant_id: z.string().max(200).optional(),
+            source_variant_label: z.string().max(200).optional(),
+            source_product_url: z.string().url().max(2000).optional(),
+            source_sku: z.string().max(200).optional(),
+            source_vendor: z.string().max(200).optional(),
+            source_tags: z.array(z.string().max(100)).max(50).optional(),
+            source_currency: z.string().length(3).optional(),
+          }),
+        ),
+      ).min(1).max(50),
     }),
   )
   .handler(async ({ data, context }) => {
@@ -285,14 +300,13 @@ export const importProducts = createServerFn({ method: "POST" })
     if (!profile) {
       throw Object.assign(new Error("Create your shop before importing goods."), { status: 400 });
     }
-    // Imported rows use the same existing Digital Pantry organisation-record
-    // checks as manually created listings. These checks read local records; they
-    // do not contact JaMail or perform a live JaMail verification.
+    // Source identifiers prevent repeat CSV imports from creating duplicate listings.
     const products = await Promise.all(
       data.rows.map(async (row) => {
         const organisation = await resolveOrganisation(asUser, context.user, row.organisation_id);
         return {
           ...row,
+          source_last_synced_at: row.source_platform ? new Date().toISOString() : undefined,
           provenance: row.provenance ?? "",
           organisation_id: organisation?.id ?? "",
           organisation_name: organisation?.name ?? "",
@@ -310,6 +324,71 @@ export const importProducts = createServerFn({ method: "POST" })
         };
       }),
     );
-    const created = await asUser.entities.Product.bulkCreate(products);
-    return { imported: created?.length ?? products.length };
+
+    const sourceGroups = new Map();
+    for (const item of products) {
+      if (!item.source_platform || !(item.source_variant_id || item.source_product_id)) continue;
+      const groupKey = item.source_platform + "|" + (item.source_store_domain ?? "");
+      if (!sourceGroups.has(groupKey)) {
+        sourceGroups.set(groupKey, {
+          source_platform: item.source_platform,
+          source_store_domain: item.source_store_domain ?? "",
+        });
+      }
+    }
+
+    const existingByKey = new Map();
+    await Promise.all(
+      [...sourceGroups.values()].map(async (group) => {
+        const query = { source_platform: group.source_platform };
+        if (group.source_store_domain) query.source_store_domain = group.source_store_domain;
+        const existingRows = await asUser.entities.Product.filter(query, "-created_date", 500);
+        for (const existing of existingRows) {
+          const externalId = existing.source_variant_id || existing.source_product_id;
+          if (!externalId) continue;
+          const key = existing.source_platform + "|" + (existing.source_store_domain ?? "") + "|" + externalId;
+          existingByKey.set(key, existing);
+        }
+      }),
+    );
+
+    const createRows = [];
+    let updated = 0;
+    let skipped = 0;
+    for (const item of products) {
+      const externalId = item.source_variant_id || item.source_product_id;
+      const key = externalId
+        ? item.source_platform + "|" + (item.source_store_domain ?? "") + "|" + externalId
+        : "";
+      const existing = key ? existingByKey.get(key) : null;
+      if (!existing) {
+        createRows.push(item);
+        continue;
+      }
+      if (
+        existing.seller_id !== context.user.id ||
+        existing.verification_status === "verified" ||
+        existing.verification_status === "pending"
+      ) {
+        skipped += 1;
+        continue;
+      }
+      const update = { ...item, verification_status: existing.verification_status };
+      delete update.seller_id;
+      delete update.test_completed;
+      delete update.legitimacy_confirmed;
+      delete update.test_notes;
+      delete update.verified_at;
+      delete update.verified_by;
+      await asUser.asServiceRole.entities.Product.update(existing.id, update);
+      updated += 1;
+    }
+
+    let imported = 0;
+    for (let batchStart = 0; batchStart < createRows.length; batchStart += 50) {
+      const batch = createRows.slice(batchStart, batchStart + 50);
+      const created = await asUser.entities.Product.bulkCreate(batch);
+      imported += created?.length ?? batch.length;
+    }
+    return { imported, updated, skipped };
   });
