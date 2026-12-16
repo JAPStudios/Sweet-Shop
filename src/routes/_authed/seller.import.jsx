@@ -346,7 +346,7 @@ function ImportPage() {
           <PlugZap className="h-4 w-4 text-primary/70" /> Store catalogue imports
         </p>
         <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-          Direct Shopify catalogue import is available for the three listed Shopify stores when their Admin API tokens are configured. Etsy, Depop, Vinted, Patreon and other store exports can be imported through the CSV mapping below; this does not claim a live connection to those services.
+          Direct Shopify catalogue import is available for the three listed Shopify stores when their Admin API tokens are configured. Other marketplaces are not connected directly; import only seller-authorised product CSVs where the source service provides them. ACGGoods is not scraped.
         </p>
       </div>
       {user?.role === "admin" && (
