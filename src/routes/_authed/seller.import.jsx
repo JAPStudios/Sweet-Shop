@@ -32,7 +32,7 @@ function inferSourceDomain(value) {
 function inferSourcePlatform(value) {
   const host = inferSourceDomain(value);
   if (!host) return "";
-  if (host.endsWith(".myshopify.com") || host.includes("shopify.com")) return "shopify";
+  if (host.endsWith(".myshopify.com") || host === "shopify.com" || host.endsWith(".shopify.com")) return "shopify";
   if (host === "etsy.com" || host.endsWith(".etsy.com")) return "etsy";
   if (host === "depop.com" || host.endsWith(".depop.com")) return "depop";
   if (host === "vinted.com" || host.endsWith(".vinted.com")) return "vinted";
@@ -140,7 +140,7 @@ function parseCsv(text) {
       source_product_url: column("sourceproducturl", "producturl", "listingurl", "url", "permalink", "link") || undefined,
       source_sku: column("sourcesku", "sku", "variantsku") || undefined,
       source_vendor: column("sourcevendor", "vendor", "brand") || undefined,
-      source_tags: column("sourcetags", "tags", "producttags").split(/[;|]/).map((tag) => tag.trim()).filter(Boolean).slice(0, 50),
+      source_tags: column("sourcetags", "tags", "producttags").split(/[;,|]/).map((tag) => tag.trim()).filter(Boolean).slice(0, 50),
       source_currency: column("sourcecurrency", "currency").toUpperCase() || undefined,
     };
   });

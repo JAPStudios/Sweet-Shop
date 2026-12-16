@@ -62,6 +62,7 @@ const cleanHtml = (value) =>
     .trim();
 
 const toCents = (value) => {
+  if (value === null || value === undefined || String(value).trim() === "") return null;
   const amount = Number(value);
   return Number.isFinite(amount) && amount >= 0 ? Math.round(amount * 100) : null;
 };
@@ -307,11 +308,14 @@ export const importShopifyCatalog = createServerFn({ method: "POST" })
       "-created_date",
       500,
     );
-    const existingByVariant = new Map(
-      existingRows
-        .filter((item) => item.source_variant_id)
-        .map((item) => [item.source_variant_id, item]),
-    );
+    const existingByVariant = new Map();
+    for (const item of existingRows) {
+      if (!item.source_variant_id) continue;
+      const current = existingByVariant.get(item.source_variant_id);
+      if (!current || item.seller_id === context.user.id) {
+        existingByVariant.set(item.source_variant_id, item);
+      }
+    }
 
     const createRows = [];
     let updated = 0;

@@ -327,7 +327,7 @@ export const importProducts = createServerFn({ method: "POST" })
 
     const sourceGroups = new Map();
     for (const item of products) {
-      if (!item.source_platform || !(item.source_variant_id || item.source_product_id)) continue;
+      if (!item.source_platform || !item.source_store_domain || !(item.source_variant_id || item.source_product_id)) continue;
       const groupKey = item.source_platform + "|" + (item.source_store_domain ?? "");
       if (!sourceGroups.has(groupKey)) {
         sourceGroups.set(groupKey, {
@@ -345,9 +345,12 @@ export const importProducts = createServerFn({ method: "POST" })
         const existingRows = await asUser.entities.Product.filter(query, "-created_date", 500);
         for (const existing of existingRows) {
           const externalId = existing.source_variant_id || existing.source_product_id;
-          if (!externalId) continue;
-          const key = existing.source_platform + "|" + (existing.source_store_domain ?? "") + "|" + externalId;
-          existingByKey.set(key, existing);
+          if (!externalId || !existing.source_store_domain) continue;
+          const key = existing.source_platform + "|" + existing.source_store_domain + "|" + externalId;
+          const current = existingByKey.get(key);
+          if (!current || existing.seller_id === context.user.id) {
+            existingByKey.set(key, existing);
+          }
         }
       }),
     );
@@ -357,8 +360,8 @@ export const importProducts = createServerFn({ method: "POST" })
     let skipped = 0;
     for (const item of products) {
       const externalId = item.source_variant_id || item.source_product_id;
-      const key = externalId
-        ? item.source_platform + "|" + (item.source_store_domain ?? "") + "|" + externalId
+      const key = externalId && item.source_platform && item.source_store_domain
+        ? item.source_platform + "|" + item.source_store_domain + "|" + externalId
         : "";
       const existing = key ? existingByKey.get(key) : null;
       if (!existing) {

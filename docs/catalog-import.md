@@ -37,6 +37,6 @@ The CSV importer recognises source metadata columns:
 - source_tags
 - source_currency
 
-If source_platform is omitted, it is inferred from source_product_url for Shopify, Etsy, Depop, Vinted, Patreon and ACGoods domains. Reimporting a row with a matching source identifier refreshes an existing draft or rejected listing instead of creating another copy. Verified listings and listings in review are not overwritten.
+If source_platform is omitted, it is inferred from source_product_url for Shopify, Etsy, Depop, Vinted, Patreon and ACGoods domains. Reimporting a row with a matching source store domain and source identifier refreshes an existing draft or rejected listing instead of creating another copy. Verified listings and listings in review are not overwritten.
 
 The current direct API integration is Shopify only. Etsy, Depop, Vinted, Patreon and ACGoods product records can be brought in through their seller-side CSV exports. The affiliate and referral URLs in the project notes are not product catalogues and are not imported as listings.
