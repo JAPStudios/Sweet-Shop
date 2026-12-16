@@ -55,7 +55,7 @@ The importer requires one Base44 server secret per store:
 
 Each token needs the `read_products` and `read_inventory` scopes. Tokens are read on the server and are not returned to the browser. Imported listings remain private drafts until they pass Digital Pantry's verification process. See [docs/catalog-import.md](docs/catalog-import.md) for import rules and source limitations.
 
-The `485dd0-2.myshopify.com` storefront screenshot supplied on 16 December 2026 shows Shopify's “This store is unavailable” page. That establishes that the storefront was unavailable when the screenshot was taken; it does not by itself establish whether the authenticated Shopify Admin API is also unavailable. The API connection has not been verified with that store's token.
+The storefront screenshot supplied on 16 December 2026 displays `35dd0-2.myshopify.com` in the browser address bar and shows Shopify's “This store is unavailable” page. This differs from the configured `485dd0-2.myshopify.com` domain above. The screenshot therefore does not establish the status of the configured store, and it does not establish whether either store's authenticated Shopify Admin API is available. Neither API connection has been verified with its store token.
 
 ## Development and validation
 
