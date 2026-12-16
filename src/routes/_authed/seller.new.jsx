@@ -254,13 +254,13 @@ function NewListingPage() {
               >
                 <option value="">Your own shop</option>
                 {memberships.map((membership) => (
-                  <option key={membership.id} value={membership.organisation_id}>
-                    {membership.organisation_name}
+                  <option key={membership.id} value={membership.organisation_id} disabled={!membership.can_list}>
+                    {membership.organisation_name}{membership.can_list ? "" : " — pending verification"}
                   </option>
                 ))}
               </select>
               <p className="mt-1.5 text-xs text-muted-foreground">
-                Organisation listings are published under the organisation's name while your membership stays active.
+                Organisation listings use the organisation's name. A listing can be created on its behalf only when the organisation is active and any required worker verification is recorded.
               </p>
             </div>
           )}
