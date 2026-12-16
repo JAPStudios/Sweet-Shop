@@ -1,6 +1,6 @@
 # Sweet Shop: Digital Pantry
 
-Sweet Shop: Digital Pantry is an open online marketplace where individuals and organisations can sell their own creations independently, without listing fees or unnecessary restrictions, and where people can order life essentials at reduced or no cost according to income eligibility recognised by Butter Bank.
+Sweet Shop: Digital Pantry is an open online marketplace where individuals and organisations can sell their own creations independently, without cost or restriction, and where people can order life essentials at reduced or no cost according to income eligibility recognised by Butter Bank.
 
 The project is designed around affordable life essentials while also accommodating other reasonably priced goods. Sellers package all items belonging to one order together. For a multi-seller order, the delivery model has the driver collect the packages from each seller before delivering the consolidated order to the buyer. Checkout is intended to calculate delivery charges, with a discount when multiple items come from the same seller pickup location.
 
