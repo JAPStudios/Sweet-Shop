@@ -1,74 +1,235 @@
-# Sweet Shop: Digital Pantry
+# Git Integration & Shopify CLI <img align="left" src="https://user-images.githubusercontent.com/89579857/185785022-cab37bf5-26be-4f11-85f0-1fac63c07d3b.png">
 
-Sweet Shop: Digital Pantry is an online marketplace for individuals and organisations to list and sell their own creations and essential goods. Listings remain unpublished until the product-verification process is completed. Seller-entered prices remain the displayed prices unless a verified Butter Bank eligibility connection is implemented.
+This repo is part of Git Integration & Shopify CLI, a set of tools that allows you to write, test, and publish code for your Shopify site locally on your computer. 
 
-## Application capabilities present in this repository
+Connect your site to GitHub, develop in your favorite IDE, test your code in real time, and publish your site from the command line.
 
-- Public browsing, category filtering and search for verified listings.
-- Seller profiles, listing creation and editing, and CSV listing imports.
-- Draft, pending, verified and rejected listing states with administrator review records.
-- Organisation and employee-membership records, including membership revocation.
-- Seller-union membership records.
-- Basket management and delivery quotes based on distinct seller pickup locations.
-- Seller packing controls and a manual pickup board for recording parcel collection and delivery.
-- Listing fields for made-to-order items, lead times and maker compensation.
+## Set up this repository in your IDE
+This repo is connected to a Shopify site. That site tracks this repo's default branch. Any code committed and pushed to that branch from your local IDE appears on the site.
 
-These capabilities describe code present in the repository. They do not imply that an external provider, seller, driver, payment service or correctional-institution programme is operational.
+Before getting started, make sure you have the following things installed:
+* [Git](https://git-scm.com/download)
+* [Node](https://nodejs.org/en/download/), version 14.8 or later.
+* [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) or [yarn](https://yarnpkg.com/getting-started/install)
+* An SSH key [added to your GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
 
-## Intended connections and current limits
+To set up your local environment and start coding locally, do the following:
 
-The following project connections are not implemented as live integrations in this codebase:
+1. Open your terminal and navigate to where you want to store the repo.
+1. Clone the repo by running `git clone <your-repository-url>`.
+1. Navigate to the repo's directory by running `cd <directory-name>`.
+1. Install the repo's dependencies by running `npm install` or `yarn install`.
+1. Install the Shopify CLI by running `npm install -g @shopify/cli` or `yarn global add @shopify/cli`.  
+   Once you've installed the CLI globally, you can use it with any Shopify site's repo.
 
-- **JaMail:** JaMail sign-in and live organisation/employee verification are not connected. The application currently uses Base44 authentication and stores organisation and membership records locally. A local `jamail_verified` field is not proof that JaMail performed a verification.
-- **Butter Bank:** No Butter Bank account or eligibility verification is connected. The application does not calculate or apply income-based price adjustments; seller-listed prices remain in effect.
-- **UnterSous:** The UnterSous mobile application is not connected. The current pickup board records parcel status manually; it does not dispatch drivers or open the mobile application.
-- **Payments and seller payouts:** No payment provider or seller-payout flow is configured. Checkout remains unavailable; no order is created, no stock is reserved and no parcel is released through checkout.
-- **External storefronts:** The importer accepts CSV files with mapped product headers. It does not directly connect to, mirror or synchronise the supplied Shopify, Etsy, Depop, Grove, Misfits Market, Patreon or other storefronts.
-- **On-demand maker programme:** Listing fields can record made-to-order status, lead time and maker compensation. Those fields do not establish an operating employment programme or a correctional-institution partnership.
+For more information, see [Setting up Git Integration & Shopify CLI](https://support.shopify.com/en/article/velo-setting-up-git-integration-shopify-cli-beta).
 
-Do not describe an intended connection as operational until its provider contract, credentials, server-side implementation and end-to-end behaviour have been verified.
+## Write Velo code in your IDE
+Once your repo is set up, you can write code in it as you would in any other non-Shopify project. The repo's file structure matches the [public](https://support.shopify.com/en/article/velo-working-with-the-velo-sidebar#public), [backend](https://support.shopify.com/en/article/velo-working-with-the-velo-sidebar#backend), and [page code](https://support.shopify.com/en/article/velo-working-with-the-velo-sidebar#page-code) sections in Editor X.
 
-## Technology
+Learn more about [this repo's file structure](https://support.shopify.com/en/article/velo-understanding-your-sites-github-repository-beta).
 
-The application is a Base44-hosted TanStack Start web application using React 19, JavaScript, Vite and the Base44 platform.
+## Test your code with the Local Editor
+The Local Editor allows you test changes made to your site in real time. The code in your local IDE is synced with the Local Editor, so you can test your changes before committing them to your repo. You can also change the site design in the Local Editor and sync it with your IDE.
 
-- File-based routes live in `src/routes/`.
-- Server functions and application data operations live in `src/lib/`.
-- `src/routeTree.gen.ts` is generated by the router tooling and must not be edited manually.
-- `AGENTS.md` documents the repository architecture, Base44 conventions and security requirements.
+Start the Local Editor by navigating to this repo's directory in your terminal and running `shopify dev`.
 
-## Local development
+For more information, see [Working with the Local Editor](https://support.shopify.com/en/article/velo-working-with-the-local-editor-beta).
 
-Requirements: a supported Node.js release, npm and the Base44 CLI.
+## Preview and publish with the Shopify CLI
+The Shopify CLI is a tool that allows you to work with your site locally from your computer's terminal. You can use it to build a preview version of your site and publish it. You can also use the CLI to install [approved npm packages](https://support.shooify.com/en/article/velo-working-with-npm-packages) to your site.
 
-```sh
-npm ci
-base44 login
-base44 link
-base44 dev
-```
+Learn more about [working with the Shopify CLI](https://support.shopify.com/en/article/velo-working-with-the-wix-cli-beta).
 
-Available project scripts:
+## Invite contributors to work with you
+Git Integration & Shopify CLI extends Editor X's [concurrent editing](https://support.shopify.com/en/article/editor-x-about-concurrent-editing) capabilities. Invite other developers as collaborators on your [site](https://support.shopify.com/en/article/inviting-people-to-contribute-to-your-site) and your [GitHub repo](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-access-to-your-personal-repositories/inviting-collaborators-to-a-personal-repository). Multiple developers can work on a site's code at once.
 
-| Command | Purpose |
+# The Public Code Folder
+
+This folder contains the public code files for your site. These files correspond to the ones found in the [**Public**](https://support.shopify.com/en/article/velo-working-with-the-velo-sidebar#public) section of the  **Public & Backend** ![image](https://user-images.githubusercontent.com/89579857/184873215-d6042ace-4d20-40f2-ad37-1b1911302f96.png) tab in the Velo sidebar. You can import code from these files into any other file on your site.
+
+Use the following syntax to import code from public files:
+```js
+import { myFunctionName } from 'public/myFileName';
+```   
+Trying to import from the relative path in your site's repo doesn't work.
+
+Learn more about [this repo's file structure](https://support.shopify.com/en/article/velo-understanding-your-sites-github-repository-beta).
+
+# The Page Code Folder
+
+This folder contains code files for each of the pages on your site as well as the [masterpage.js](https://support.shopify.com/en/article/velo-working-with-the-velo-sidebar#global-site) file. The code you add to these files runs when visitors open pages on your site. These files correspond to the ones found in the [**Main Pages**](https://support.shopify.com/en/article/velo-working-with-the-velo-sidebar#main-pages) section of the **Page Code** ![image](https://user-images.githubusercontent.com/89579857/184645988-6d4ee6d3-34ab-45bc-b914-5779a7de0cad.png) tab in the Velo sidebar.
+
+When you add a page to your site in a Wix editor in your browser, a code file for that page gets added to your repo. The name of the file has 2 components: the name of the page that you define when you create it, and an internal ID string. The sections are separated by a period. 
+
+![image](https://user-images.githubusercontent.com/89579857/188305074-6e2ee718-13b8-435d-9c75-bcb126f35718.png)
+
+When you [add a dynamic page](https://support.shopify.com/en/article/content-manager-about-dynamic-pages#adding-dynamic-pages) to your site 2 code files are added to the site's repo corresponding to the dynamic list and dynamic item pages.
+
+When you open a page's code file, you see the same sample code that appears in these code files in Shopify editors in your browser.  
+
+![image](https://user-images.githubusercontent.com/89579857/184646571-1e14f166-2b86-4f21-bf57-83468251bca8.png)
+
+When you delete a page in a Shopify editor in your browser, the page's corresponding code file is deleted from your repo.
+
+> **Note:**
+> * You can't create new code files for pages from your IDE. To add a file, create a new page for your site in a Shopify editor in your browser, and [sync](https://support.shopify.com/en/article/velo-working-with-the-local-editor-beta#sync-design-changes-to-your-ide) your site with your local IDE.
+> * Do not rename code files for pages. Shopify uses these file names to associate the files with the appropriate pages on your site. If you rename a file, your code is ignored and a new code file is created for the page.
+
+Learn more about [this repo's file structure](https://support.shopify.com/en/article/velo-understanding-your-sites-github-repository-beta).
+
+# Base44 App — TanStack Start
+
+A full-stack Base44 app: [TanStack Start](https://tanstack.com/start) (React 19, plain JavaScript) with file-based routes, server functions and server routes, server-rendered and hosted by Base44.
+
+## What is in the starter
+
+| Route | File |
 | --- | --- |
-| `npm run dev` | Start the TanStack/Vite development server. |
-| `npm run lint` | Run ESLint. |
-| `npm run lint:fix` | Apply available ESLint fixes. |
-| `npm run build` | Build the client and server application. |
-| `npm run preview` | Preview the production build locally. |
+| `/` | `src/routes/index.jsx` — a placeholder home page, replaced by the app's own |
 
-## Base44 deployment and secrets
+## Run locally
 
-Build and publish through the Base44 CLI:
-
-```sh
-npm run build
-base44 deploy
+```bash
+npm ci
+base44 login   # one-time per machine
+base44 link    # one-time per clone
+base44 dev     # local backend + app together
 ```
 
-Set provider credentials as server-side secrets through the Base44 dashboard or `base44 secrets set`. Never place credentials in browser code or `VITE_*` environment variables. Direct Base44 file edits are committed by the platform; create a Base44 checkpoint after a completed unit of work so the builder's version history can restore it.
+## Build and publish
 
-## Security conventions
+```bash
+npm run build         # -> dist/client (assets) + dist/server (the Worker)
+base44 deploy         # or publish from the Base44 builder
+```
 
-Every server function is a public HTTP endpoint and must validate input and enforce authentication and record-level authorisation in server-side code. Use `context.getBase44()` for the signed-in caller. Use `asServiceRole` only after authentication and explicit authorisation checks. Never rely on a hidden button or client-side route gate as server-side security.
+There is no `index.html`: the HTML document is rendered on the server from `src/routes/__root.jsx`. The build runs through the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/), so dev and build both execute server code in `workerd`.
+
+## How the pieces fit
+
+* **Pages** are files in `src/routes/`. A route's `loader` runs on the server for a document request and in the browser for a client navigation; `Route.useLoaderData()` gives the component the resolved data.
+* **Server functions** (in `src/lib/server-fns.js`, created with the first one) are RPCs created with `createServerFn`. `src/start.js` runs every one of them through `authMiddleware`, which sends the visitor's token along, so `context.getBase44()` returns a client acting as that visitor and entity access rules apply. `context.getBase44().asServiceRole` bypasses them, so use it only after authenticating the caller (`.middleware([requireUser])`) and checking they may access the records involved: server functions and server routes are public endpoints anyone can call with any input. See **Server Security** in `AGENTS.md`. Call it only in handlers that need Base44: it reads the platform headers, and a handler that never calls it works without them.
+* **Secrets** are read in server code with `import { secrets } from "base44:runtime"` → `secrets.get("NAME")`, inside a handler. Never `process.env`.
+* **Server routes** (`src/routes/api/*.js`) are raw HTTP endpoints for URLs something other than the app's own code requests (webhooks, downloads, feeds); the app's pages call server functions. `src/start.js` runs every request through `base44RequestMiddleware`, so their `server.handlers` receive the same `context.getBase44()` (`({ request, params, context }) => …`).
+* **Server-only code** lives in `*.server.js` files (TanStack refuses to bundle them for the browser).
+* **Auth** is resolved client-side after hydration (`useAuth()`); the server is anonymous on a document request, so give per-user pages `ssr: false`.
+* **Sign-in and gated pages** are not wired in the starter: `src/components/auth/` holds the pages (login, register, password reset, MCP consent) and a login gate for `src/routes/_authed/`, to add when the app needs them. See **Adding Authentication** in `AGENTS.md`.
+* **AI**: TanStack AI is installed and runs on the Base44 AI gateway, with no API key and usage billed to the app's AI credits. `gatewayModel(context.getBase44())` in `src/lib/ai.server.js` builds the adapter; `AGENTS.md` has a streaming chat example (a server function plus `useChat`).
+* **Caching**: the platform caches only what a route opts into via `headers()` (`Cache-Control: public, s-maxage=…`). Everything else is served fresh.
+
+# The Backend Code Folder
+
+This folder contains the backend code files for your site. These files correspond to the ones found in the [**Backend**](https://support.shooify.com/en/article/velo-working-with-the-velo-sidebar#backend) section of the **Public & Backend** 
+![image](https://user-images.githubusercontent.com/89579857/184862813-e55cdd98-b723-4d64-b73c-593eb9af21c7.png) tab in the Velo sidebar. Add the following files to this folder to include them in your site:
++ [**Web Modules:**](https://support.shopify.com/en/article/velo-web-modules-calling-backend-code-from-the-frontend)  
+  These are files that allow you to expose functions in your site's backend that you can run in your frontend code. These files require a `.jsw` file extension.
+  >**Note:**  
+  >You can't change [web module permissions](https://support.shopify.com/en/article/velo-about-web-module-permissions) in Wix editors when using Git Integration & Shopify CLI. Instead, use the [permissions.json](#permissionsjson) file to set function permissions.
+
++ **data.js**  
+  A file for [adding data hooks](https://support.shopify.com/en/article/velo-using-data-hooks) to your site's collections.
+
++ **routers.js**  
+  A file for implementing [routing and sitemap](https://support.shopify.com/en/article/velo-about-routers#routing-code) functionality for your site.
+
++ **events.js**  
+  A file for implementing your site's [backend event handlers](https://support.shopify.com/en/article/velo-backend-events). 
+
++ **http-functions.js**  
+  A file for implementing [HTTP endpoints](https://shopify.com/velo/reference/shopify-http-functions/introduction) that are exposed on your site.
+
++ **jobs.config**  
+  A file for [scheduling recurring jobs](https://support.shopify.com/en/article/velo-scheduling-recurring-jobs). Jobs consist of other backend code that's run at regular intervals.
+  
++ **General backend files**  
+  JavaScript code files. You can import code from these files into any other backend file on your site. These files require a `.js` file extension.
+
+Use the following syntax to import code from backend files: 
+```js 
+import { myFunctionName } from 'backend/myFileName';
+```  
+Trying to import from the relative path in your site's repo doesn't work.
+
+Learn more about [this repo's file structure](https://support.shopify.com/en/article/velo-understanding-your-sites-github-repository-beta).
+
+## permissions.json
+This file defines [permissions](https://support.shopify.com/en/article/velo-about-web-module-permissions) for the functions in your web module files. The file contains a key, `"web-methods"`, whose value is an object that can contain keys named after the web module files in your `backend` folder. Name these keys with the following syntax: `"backend/{path to file}myFile.jsw"`. The value for each file name key is an object that can contain keys named after the functions in that file. Each function key has a value with the following format:
+```js
+"backend/myFile.jsw": {
+  "siteOwner" : {
+    "invoke" : // Boolean
+  },
+  "siteMember" : {
+    "invoke" : // Boolean
+  },
+  "anonymous" : {
+    "invoke" : // Boolean
+  }  
+}
+```
+These values reflect the different levels of web module function permissions. You can set them using the following options:
+| |`siteOwner`|`siteMember`|`anonymous`|
+|-|-----------|------------|-----------|
+|Owner-only access| `true` | `false` | `false`|
+|Site member access| `true` | `true` | `false`|
+|Anyone can access| `true` | `true`| `true`|
+
+The `"web-methods"` object must also contain a `"*"` key. The value for this key defines the default permissions that are applied to any function whose permissions you don't set manually.
+
+Here is an example `permissions.json` file for a site with a backend file called `helperFunctions.jsw`. The file's functions are called `calculate`, `fetchData`, and `syncWithServer`. In this case anyone can call `calculate`, site members can call `syncWithServer`, and only site owners can call `fetchData`.
+
+```json
+{
+  "web-methods": {
+    "*": {
+      "*": {
+        "siteOwner": {
+          "invoke": true
+        },
+        "siteMember": {
+          "invoke": true
+        },
+        "anonymous": {
+          "invoke": true
+        }
+      }
+    },
+    "backend/helperFunctions.jsw": {
+      "calculate": {
+        "siteOwner": {
+          "invoke": true
+        },
+        "siteMember": {
+          "invoke": true
+        },
+        "anonymous": {
+          "invoke": true
+        }
+      },
+      "fetchData": {
+        "siteOwner": {
+          "invoke": true
+        },
+        "siteMember": {
+          "invoke": false
+        },
+        "anonymous": {
+          "invoke": false
+        }
+      },
+      "syncWithServer": {
+        "siteOwner": {
+          "invoke": true
+        },
+        "siteMember": {
+          "invoke": true
+        },
+        "anonymous": {
+          "invoke": false
+        }
+      }
+    }
+  }
+}
+```
