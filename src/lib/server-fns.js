@@ -141,13 +141,13 @@ const resolveOrganisation = async (asUser, user, organisationId) => {
   const organisation = await asUser.entities.Organisation.get(organisationId).catch(() => null);
   if (!organisation || organisation.status !== "active") {
     throw Object.assign(
-      new Error("That organisation has not been verified by JaMail and cannot publish listings."),
+      new Error("Digital Pantry's records do not mark that organisation as active, so it cannot publish listings."),
       { status: 403 },
     );
   }
   if (membership.role === "worker" && !membership.jamail_verified) {
     throw Object.assign(
-      new Error("JaMail has not confirmed that this worker is employed by the organisation."),
+      new Error("Digital Pantry's records do not mark this worker's JaMail verification as complete, so the worker cannot list on the organisation's behalf."),
       { status: 403 },
     );
   }
@@ -281,22 +281,31 @@ export const importProducts = createServerFn({ method: "POST" })
     if (!profile) {
       throw Object.assign(new Error("Create your shop before importing goods."), { status: 400 });
     }
-    const created = await asUser.entities.Product.bulkCreate(
-      data.rows.map((row) => ({
-        ...row,
-        provenance: row.provenance ?? "",
-        seller_id: context.user.id,
-        seller_name: profile.shop_name,
-        verification_status: "draft",
-        source: "imported",
-        test_completed: false,
-        legitimacy_confirmed: false,
-        test_notes: "",
-        verified_at: "",
-        verified_by: "",
-        badge: row.is_on_demand ? "On demand" : "",
-        rating: 0,
-      })),
+    // Imported rows use the same existing Digital Pantry organisation-record
+    // checks as manually created listings. These checks read local records; they
+    // do not contact JaMail or perform a live JaMail verification.
+    const products = await Promise.all(
+      data.rows.map(async (row) => {
+        const organisation = await resolveOrganisation(asUser, context.user, row.organisation_id);
+        return {
+          ...row,
+          provenance: row.provenance ?? "",
+          organisation_id: organisation?.id ?? "",
+          organisation_name: organisation?.name ?? "",
+          seller_id: context.user.id,
+          seller_name: profile.shop_name,
+          verification_status: "draft",
+          source: "imported",
+          test_completed: false,
+          legitimacy_confirmed: false,
+          test_notes: "",
+          verified_at: "",
+          verified_by: "",
+          badge: row.is_on_demand ? "On demand" : "",
+          rating: 0,
+        };
+      }),
     );
-    return { imported: created?.length ?? data.rows.length };
+    const created = await asUser.entities.Product.bulkCreate(products);
+    return { imported: created?.length ?? products.length };
   });
