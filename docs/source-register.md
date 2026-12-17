@@ -2,6 +2,52 @@
 
 This register classifies the supplied source addresses by what they provide and how Digital Pantry can use them. A source address is not, by itself, evidence of API access, credentials, permission to copy data, or a successful import.
 
+## Complete supplied address inventory
+
+The following table preserves the exact addresses supplied for this work. A URL is classified by its function; it is not treated as proof of access, authorisation, a working API or a successful transfer.
+
+| Supplied address | Classification | Repository action |
+|---|---|---|
+| `485dd0-2.myshopify.com` | Shopify catalogue source | Direct read-only importer; separate server-side token required. |
+| `nsebj4-cj.myshopify.com` | Shopify catalogue source | Direct read-only importer; separate server-side token required. |
+| `pgynix-jx.myshopify.com` | Shopify catalogue source | Direct read-only importer; separate server-side token required. |
+| `japbstudios.myshopify.com` | Shopify destination | Destination only; outbound product publishing is not implemented. |
+| `acggoods.com/store/sweet-shop` | Seller storefront | Seller-authorised CSV/data-file import; no scraping. |
+| `depop.com/japstudios` | Seller profile | Seller-authorised CSV import; direct Selling API access requires partner approval. |
+| `partnerapi.depop.com` | Depop API documentation | API research; private partner API, not a public catalogue feed. |
+| `developer.etsy.com` | Etsy developer documentation | API research; direct import requires an app/API key and seller authorisation. |
+| `japstudios.etsy.com` | Etsy seller shop | Seller-authorised CSV import; direct API integration is not implemented. |
+| `patreon.com/JAPStudios/shop` | Patreon creator shop | Seller-authorised product export/CSV; no documented shop-catalogue API endpoint. |
+| `pro-docs.svc.vinted.com` | Vinted Pro API documentation | API research; allowlisting and signed credentials required. |
+| `vinted.com/member/3223706958` | Vinted seller profile | Seller-authorised CSV import; direct API integration is not implemented. |
+| `vinted.com/invite/japbstudios/VcjvOv4ppHdVu56ugrobs72g075zu25md` | Vinted invitation/referral | Attribution/invitation reference; not a product feed. |
+| `air-up.mention-me.com/m/ol/sa3vq-jenny-potter` | AIR UP / Mention Me referral | Referral attribution only; not a product feed. |
+| `grove.co/referrer/387904518` | Grove referral | Referral attribution only; not a product feed. |
+| `growi.io/affiliate/profile/6972522` | Growi affiliate profile | Affiliate attribution only; not a product feed. |
+| `hellofresh.com/pages/raf_lp11` | HelloFresh referral | Referral attribution only; not a product feed. |
+| `hotones.com/JENNY85282` | Hot Ones referral | Referral attribution only; not a product feed. |
+| `joinhoney.com/ref/wk7iu8c` | Honey referral | Referral attribution only; not a product feed. |
+| `magicspoon.attn.tv/l/wLe/-WV1k` | Magic Spoon campaign/referral | Campaign attribution only; not a product feed. |
+| `misfitsmarket.com/?promo=COOKWME-KW6AGDJARDMKOV` | Misfits Market promotion | Promotion attribution only; not a product feed. |
+| `ryzesuperfoods.com/?referral_code=yrZDdAggcexK43n1k` | RYZE referral | Referral attribution only; not a product feed. |
+| `shopify.pxf.io/2RyvOg` | Shopify / PXF affiliate link | Affiliate attribution only; not a product feed or destination-store API. |
+| `thinx.club/jennypotter` | Thinx referral | Referral attribution only; not a product feed. |
+| `thrv.me/riQRRW` | Thrive Market referral | Referral attribution only; not a product feed. |
+| `topofthemornincoffee.com/SFRCBVHV` | Top of the Mornin Coffee referral | Referral attribution only; not a product feed. |
+| `github.com/JAPStudios/Sweet-Shop` | Digital Pantry source repository | Repository under active development; application source and documentation. |
+| `github.com/orgs/amazon-archives/repositories` | GitHub organisation repository index | Inspect individual repositories; no blanket import or merge. |
+| `github.com/orgs/AuroraOSS/repositories` | GitHub organisation repository index | Inspect individual repositories; no blanket import or merge. |
+| `github.com/orgs/blueapron/repositories` | GitHub organisation repository index | Inspect individual repositories; no blanket import or merge. |
+| `github.com/orgs/Cook-Unity/repositories` | GitHub organisation repository index | Inspect individual repositories; no blanket import or merge. |
+| `github.com/orgs/depop/repositories` | GitHub organisation repository index | Inspect individual repositories; no blanket import or merge. |
+| `github.com/orgs/etsy/repositories` | GitHub organisation repository index | Inspect individual repositories; no blanket import or merge. |
+| `github.com/orgs/f-droid/repositories` | GitHub organisation repository index | Inspect individual repositories; no blanket import or merge. |
+| `github.com/orgs/GoshPosh/repositories` | GitHub organisation repository index | Inspect individual repositories; no blanket import or merge. |
+| `github.com/orgs/hellofresh/repositories` | GitHub organisation repository index | Inspect individual repositories; no blanket import or merge. |
+| `github.com/orgs/M-China/repositories` | GitHub organisation repository index | Inspect individual repositories; no blanket import or merge. |
+| `github.com/orgs/vinted/repositories` | GitHub organisation repository index | Inspect individual repositories; no blanket import or merge. |
+| `sweet-shop-1.base44.app` | Base44 application address | Existing application URL; app source is edited and deployed through Base44, separately from GitHub commits. |
+
 ## Product catalogue sources
 
 | Source | Source type | Current repository handling |
