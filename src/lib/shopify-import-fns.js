@@ -36,6 +36,7 @@ const PRODUCT_QUERY = [
   "      variants(first: 20) {",
   "        nodes {",
   "          id title sku price compareAtPrice inventoryQuantity availableForSale",
+  "          inventoryItem { tracked }",
   "          image { url altText }",
   "          selectedOptions { name value }",
   "        }",
@@ -143,6 +144,7 @@ const mapVariant = (product, variant, store, shop, seller, sellerId, organisatio
   const stock = Number(variant.inventoryQuantity);
   if (
     !variant.availableForSale ||
+    variant.inventoryItem?.tracked !== true ||
     !Number.isInteger(stock) ||
     stock < 1 ||
     price === null ||
