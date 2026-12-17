@@ -10,9 +10,12 @@ export const Route = createFileRoute("/_site/browse")({
   validateSearch: (search) => ({
     category: typeof search.category === "string" ? search.category : undefined,
     q: typeof search.q === "string" ? search.q : undefined,
+    offset: Number.isSafeInteger(Number(search.offset)) && Number(search.offset) >= 0
+      ? Number(search.offset)
+      : 0,
   }),
-  loaderDeps: ({ search }) => ({ category: search.category, q: search.q }),
-  loader: ({ deps }) => listMarketplace({ data: { category: deps.category, q: deps.q } }),
+  loaderDeps: ({ search }) => ({ category: search.category, q: search.q, offset: search.offset }),
+  loader: ({ deps }) => listMarketplace({ data: { category: deps.category, q: deps.q, offset: deps.offset } }),
   head: () => ({
     meta: [
       { title: "Browse the pantry — Sweet Shop" },
@@ -23,14 +26,14 @@ export const Route = createFileRoute("/_site/browse")({
 });
 
 function BrowsePage() {
-  const { products, categories = [] } = Route.useLoaderData();
+  const { products, categories = [], offset = 0, hasMore = false } = Route.useLoaderData();
   const search = Route.useSearch();
   const navigate = useNavigate();
   const [term, setTerm] = useState(search.q ?? "");
 
   const submit = (event) => {
     event.preventDefault();
-    navigate({ to: "/browse", search: { ...search, q: term.trim() || undefined } });
+    navigate({ to: "/browse", search: { ...search, q: term.trim() || undefined, offset: undefined } });
   };
 
   const active = search.category ? categoryLabel(search.category) : null;
@@ -68,7 +71,7 @@ function BrowsePage() {
       <div className="mt-5 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <Link
           to="/browse"
-          search={{ ...search, category: undefined }}
+          search={{ ...search, category: undefined, offset: undefined }}
           className={`whitespace-nowrap rounded-full px-4 py-2 text-sm ${
             !search.category
               ? "bg-primary text-primary-foreground"
@@ -81,7 +84,7 @@ function BrowsePage() {
           <Link
             key={categoryValue}
             to="/browse"
-            search={{ ...search, category: categoryValue }}
+            search={{ ...search, category: categoryValue, offset: undefined }}
             className={`whitespace-nowrap rounded-full px-4 py-2 text-sm ${
               search.category === categoryValue
                 ? "bg-primary text-primary-foreground"
@@ -111,7 +114,7 @@ function BrowsePage() {
       ) : (
         <>
           <p className="mt-8 text-xs text-muted-foreground">
-            {products.length} verified {products.length === 1 ? "listing" : "listings"}
+            Showing {offset + 1}–{offset + products.length} verified listings
           </p>
           <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
@@ -127,6 +130,26 @@ function BrowsePage() {
               </div>
             ))}
           </div>
+          <nav aria-label="Catalogue pages" className="mt-10 flex items-center justify-between gap-4">
+            {offset > 0 ? (
+              <Link
+                to="/browse"
+                search={{ ...search, offset: Math.max(0, offset - 60) || undefined }}
+                className="rounded-full border border-border/80 px-5 py-2 text-sm font-medium"
+              >
+                Previous listings
+              </Link>
+            ) : <span />}
+            {hasMore ? (
+              <Link
+                to="/browse"
+                search={{ ...search, offset: offset + 60 }}
+                className="rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground"
+              >
+                More listings
+              </Link>
+            ) : <span />}
+          </nav>
         </>
       )}
     </div>
