@@ -15,7 +15,8 @@ This repository contains the application source for Sweet Shop: Digital Pantry. 
 - `src/routes/` contains the application pages.
 - `src/lib/` contains server-side marketplace, seller, catalogue, organisation, income, order and integration functions.
 - `base44/entities/` contains the application data models.
-- `docs/catalog-import.md` describes catalogue import sources and rules.
+- `docs/catalog-import.md` describes catalogue import and export rules.
+- `docs/source-register.md` classifies every supplied source address and records the verified integration boundaries.
 - `AGENTS.md` contains development and security conventions for the Base44 application.
 
 ## Current application behaviour
