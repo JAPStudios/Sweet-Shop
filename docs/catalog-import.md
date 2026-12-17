@@ -9,7 +9,6 @@ The seller import page has a direct, read-only catalogue importer for the config
 - 485dd0-2.myshopify.com
 - nsebj4-cj.myshopify.com
 - pgynix-jx.myshopify.com
-- japbstudios.myshopify.com
 
 Configure the corresponding Base44 secret for each Shopify source:
 
@@ -18,7 +17,8 @@ Configure the corresponding Base44 secret for each Shopify source:
 | 485dd0-2.myshopify.com | SHOPIFY_ADMIN_TOKEN_485DD0_2 |
 | nsebj4-cj.myshopify.com | SHOPIFY_ADMIN_TOKEN_NSEBJ4_CJ |
 | pgynix-jx.myshopify.com | SHOPIFY_ADMIN_TOKEN_PGYNIX_JX |
-| japbstudios.myshopify.com | SHOPIFY_ADMIN_TOKEN_JAPSTUDIOS |
+
+`japbstudios.myshopify.com` is the supplied Shopify destination, not an import source. The current importer reads the three source stores above into private Digital Pantry drafts; it does not publish those listings to the destination store. Outbound Shopify publishing is not implemented here.
 
 Each token needs the Shopify Admin API scopes `read_products` and `read_inventory`. The importer uses the versioned Shopify Admin GraphQL API (`2026-10`). Tokens are read only on the server and are never returned to the browser.
 

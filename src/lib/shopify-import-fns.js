@@ -24,11 +24,6 @@ const SHOPIFY_STORES = {
     domain: "pgynix-jx.myshopify.com",
     secretName: "SHOPIFY_ADMIN_TOKEN_PGYNIX_JX",
   },
-  japbstudios: {
-    label: "japbstudios.myshopify.com",
-    domain: "japbstudios.myshopify.com",
-    secretName: "SHOPIFY_ADMIN_TOKEN_JAPSTUDIOS",
-  },
 };
 
 const PRODUCT_QUERY = [
@@ -293,7 +288,7 @@ export const importShopifyCatalog = createServerFn({ method: "POST" })
   .middleware([requireUser])
   .validator(
     z.object({
-      source_key: z.enum(["485dd0-2", "nsebj4-cj", "pgynix-jx", "japbstudios"]),
+      source_key: z.enum(["485dd0-2", "nsebj4-cj", "pgynix-jx"]),
       organisation_id: z.string().max(128).optional(),
       after: z.string().max(2000).optional(),
     }),
