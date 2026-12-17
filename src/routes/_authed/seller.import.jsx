@@ -346,14 +346,14 @@ function ImportPage() {
           <PlugZap className="h-4 w-4 text-primary/70" /> Store catalogue imports
         </p>
         <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-          Direct Shopify catalogue import is available for the three listed Shopify stores when their Admin API tokens are configured. Other marketplaces are not connected directly; import only seller-authorised product CSVs where the source service provides them. ACGGoods is not scraped.
+          Direct Shopify catalogue import is available for configured Shopify sources when the corresponding Admin API token is configured. Other marketplaces are not connected directly; import only seller-authorised product CSVs where the source service provides them. ACGGoods is not scraped.
         </p>
       </div>
       {user?.role === "admin" && (
         <section className="sweet-card mt-6 p-6">
           <h2 className="font-heading text-xl">Import from Shopify</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Import active products from the connected Shopify stores. Each available variant becomes its own Digital Pantry draft listing so its price and tracked stock remain distinct. The import does not change the source store or publish listings here.
+            Import active products from the selected Shopify source. Each available variant becomes its own Digital Pantry draft listing so its price and tracked stock remain distinct. The import does not change the source store or publish listings here.
           </p>
           {memberships.length > 0 && (
             <div className="mt-5">
@@ -400,7 +400,7 @@ function ImportPage() {
             <p className="mt-2 text-xs text-muted-foreground">Loading configured Shopify stores…</p>
           )}
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-            Only USD products with available variants and positive tracked inventory are imported. Products with more than 20 variants are deferred. Re-imports refresh this seller's drafts or rejected listings; verified listings and listings in review are left unchanged. Every new listing remains private pending product verification.
+            Only USD products with available variants and positive tracked inventory are imported. Additional variants are retrieved through Shopify's variant pagination rather than deferring products with more than 20 variants. Re-imports refresh this seller's drafts or rejected listings; verified listings and listings in review are left unchanged. Every new listing remains private pending product verification.
           </p>
           <Button
             onClick={submitShopifyImport}
@@ -413,7 +413,7 @@ function ImportPage() {
           {shopifyError && <p className="mt-4 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">{shopifyError}</p>}
           {shopifyResult && (
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              {shopifyResult.products_scanned} source products scanned; {shopifyResult.variants_ready} available variants found; {shopifyResult.imported} new listings created; {shopifyResult.updated} drafts refreshed; {shopifyResult.skipped_out_of_stock_or_unavailable} unavailable or untracked variants skipped; {shopifyResult.skipped_products_with_more_than_20_variants} products with more than 20 variants deferred; {shopifyResult.skipped_already_verified_or_in_review + shopifyResult.skipped_owned_by_another_seller} existing listings left unchanged.
+              {shopifyResult.products_scanned} source products scanned; {shopifyResult.variants_ready} available variants found; {shopifyResult.imported} new listings created; {shopifyResult.updated} drafts refreshed; {shopifyResult.skipped_out_of_stock_or_unavailable} unavailable or untracked variants skipped; {shopifyResult.products_with_paginated_variants} products required additional variant pages; {shopifyResult.skipped_already_verified_or_in_review + shopifyResult.skipped_owned_by_another_seller} existing listings left unchanged.
             </p>
           )}
         </section>
