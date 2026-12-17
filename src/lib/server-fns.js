@@ -34,6 +34,7 @@ export const listMarketplace = createServerFn({ method: "GET" })
     z.object({
       category: z.string().max(80).optional(),
       q: z.string().max(80).optional(),
+      offset: z.number().int().min(0).max(1000000).default(0),
     }),
   )
   .handler(async ({ data, context }) => {
@@ -53,16 +54,24 @@ export const listMarketplace = createServerFn({ method: "GET" })
     }
 
     const asUser = context.getBase44();
-    const [products, categoryProducts] = await Promise.all([
-      asUser.entities.Product.filter(query, "-created_date", 60),
+    const [productPage, categoryProducts] = await Promise.all([
+      asUser.entities.Product.filter(query, "-created_date", 61, data.offset),
       asUser.entities.Product.filter({ verification_status: "verified" }, "-created_date", 500),
     ]);
+    const hasMore = productPage.length > 60;
+    const products = productPage.slice(0, 60);
     const categories = [...new Set(
       categoryProducts
         .map((product) => product.category)
         .filter((category) => typeof category === "string" && category.trim().length > 0),
     )].sort((a, b) => a.localeCompare(b));
-    return { products: products.map(toPublicProduct), categories };
+    return {
+      products: products.map(toPublicProduct),
+      categories,
+      offset: data.offset,
+      hasMore,
+      pageSize: 60,
+    };
   });
 
 export const getProduct = createServerFn({ method: "GET" })
