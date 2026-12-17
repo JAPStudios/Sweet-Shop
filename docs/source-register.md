@@ -7,7 +7,6 @@ This register classifies the supplied source addresses by what they provide and 
 | Source | Source type | Current repository handling |
 |---|---|---|
 | `485dd0-2.myshopify.com` | Shopify store | Direct read-only Shopify Admin GraphQL importer; requires its own server-side token. |
-| `japbstudios.myshopify.com` | Shopify store | Direct read-only Shopify Admin GraphQL importer; requires its own server-side token. |
 | `nsebj4-cj.myshopify.com` | Shopify store | Direct read-only Shopify Admin GraphQL importer; requires its own server-side token. |
 | `pgynix-jx.myshopify.com` | Shopify store | Direct read-only Shopify Admin GraphQL importer; requires its own server-side token. |
 | `acggoods.com/store/sweet-shop` | Creator storefront | Seller-authorised CSV/data-file import only. Do not scrape; ACGGOODS terms prohibit unauthorised scraping. |
@@ -16,11 +15,15 @@ This register classifies the supplied source addresses by what they provide and 
 | `patreon.com/JAPStudios/shop` | Patreon creator shop | Seller-authorised product export/CSV import. The published API v2 resource endpoint list covers identity, campaigns, members, posts, lives and webhooks; it does not document a shop-product catalogue endpoint. |
 | `vinted.com/member/<seller-id>` | Vinted seller profile | Seller-authorised CSV import. Direct Vinted Pro integration requires the account to be allowlisted. |
 
-### Direct Shopify integration
+### Shopify destination
+
+`japbstudios.myshopify.com` is the supplied destination store, not a catalogue-import source. The current importer reads from the three Shopify source stores above into private Digital Pantry drafts. It does not publish Digital Pantry listings to the destination store; outbound Shopify publishing is not implemented here.
+
+## Direct Shopify integration
 
 The direct Shopify importer is read-only. It imports active USD catalogue variants with available, positively tracked inventory into private Digital Pantry drafts. It does not publish to the source store or change source inventory. See [catalogue import and export rules](catalog-import.md).
 
-The four Shopify store domains above are present in `src/lib/shopify-import-fns.js`. Each requires a distinct server-side Base44 secret. Presence in source code does not establish that the secret has been supplied, that API access works, or that products have been imported.
+The three Shopify source domains above are present in `src/lib/shopify-import-fns.js`. Each requires a distinct server-side Base44 secret. Presence in source code does not establish that the secret has been supplied, that API access works, or that products have been imported.
 
 ### Other marketplace API access
 
