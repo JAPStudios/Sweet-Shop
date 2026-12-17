@@ -6,6 +6,7 @@ import { resolveOrganisation } from "@/lib/server-fns";
 
 const API_VERSION = "2026-10";
 const MAX_PRODUCT_PAGES = 5;
+const MAX_VARIANT_PAGES = 9;
 
 const SHOPIFY_STORES = {
   "485dd0-2": {
@@ -40,13 +41,31 @@ const PRODUCT_QUERY = [
   "          image { url altText }",
   "          selectedOptions { name value }",
   "        }",
-  "        pageInfo { hasNextPage }",
+  "        pageInfo { hasNextPage endCursor }",
   "      }",
   "    }",
   "    pageInfo { hasNextPage endCursor }",
   "  }",
   "}",
 ].join("\n");
+
+const VARIANT_QUERY = [
+  "query DigitalPantryProductVariants($id: ID!, $after: String) {",
+  "  node(id: $id) {",
+  "    ... on Product {",
+  "      variants(first: 250, after: $after) {",
+  "        nodes {",
+  "          id title sku price compareAtPrice inventoryQuantity availableForSale",
+  "          inventoryItem { tracked }",
+  "          image { url altText }",
+  "          selectedOptions { name value }",
+  "        }",
+  "        pageInfo { hasNextPage endCursor }",
+  "      }",
+  "    }",
+  "  }",
+  "}",
+].join("\\n");
 
 const cleanHtml = (value) =>
   String(value ?? "")
@@ -128,6 +147,45 @@ const requestShopify = async (store, token, after) => {
     throw new Error("Shopify returned incomplete catalogue data for " + store.domain + ".");
   }
   return payload.data;
+};
+
+const requestShopifyVariants = async (store, token, productId, after) => {
+  const response = await fetch(
+    "https://" + store.domain + "/admin/api/" + API_VERSION + "/graphql.json",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Shopify-Access-Token": token,
+      },
+      body: JSON.stringify({
+        query: VARIANT_QUERY,
+        variables: { id: productId, after: after || null },
+      }),
+    },
+  );
+
+  let payload;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new Error("Shopify returned an unreadable variant response for " + store.domain + ".");
+  }
+  if (!response.ok) {
+    throw new Error("Shopify returned HTTP " + response.status + " while reading variants for " + store.domain + ".");
+  }
+  if (Array.isArray(payload.errors) && payload.errors.length > 0) {
+    const messages = payload.errors.map((item) => item.message).filter(Boolean).join("; ");
+    throw new Error(
+      "Shopify could not read all variants for " + store.domain + ". " +
+      (messages || "The API returned a GraphQL error."),
+    );
+  }
+  const connection = payload.data?.node?.variants;
+  if (!connection) {
+    throw new Error("Shopify returned incomplete variant data for product " + productId + " in " + store.domain + ".");
+  }
+  return connection;
 };
 
 const variantLabel = (variant) => {
@@ -266,7 +324,7 @@ export const importShopifyCatalog = createServerFn({ method: "POST" })
     let shop = null;
     let productsScanned = 0;
     let skippedOutOfStock = 0;
-    let skippedVariantOverflow = 0;
+    let productsWithPaginatedVariants = 0;
     let nextCursor = null;
     const mappedRows = [];
 
@@ -286,11 +344,27 @@ export const importShopifyCatalog = createServerFn({ method: "POST" })
       const connection = result.products;
       for (const product of connection.nodes ?? []) {
         productsScanned += 1;
-        if (product.variants?.pageInfo?.hasNextPage) {
-          skippedVariantOverflow += 1;
-          continue;
+        const variants = [...(product.variants?.nodes ?? [])];
+        let variantCursor = product.variants?.pageInfo?.endCursor ?? null;
+        let hasMoreVariants = Boolean(product.variants?.pageInfo?.hasNextPage);
+        if (hasMoreVariants) productsWithPaginatedVariants += 1;
+
+        let variantPage = 0;
+        while (hasMoreVariants && variantPage < MAX_VARIANT_PAGES) {
+          const connection = await requestShopifyVariants(store, token, product.id, variantCursor);
+          variants.push(...(connection.nodes ?? []));
+          hasMoreVariants = Boolean(connection.pageInfo?.hasNextPage);
+          variantCursor = connection.pageInfo?.endCursor ?? null;
+          variantPage += 1;
         }
-        for (const variant of product.variants?.nodes ?? []) {
+        if (hasMoreVariants) {
+          throw new Error(
+            "Shopify returned more variants than the importer can safely page for product " +
+            product.id + " in " + store.domain + ". The product was not partially imported.",
+          );
+        }
+
+        for (const variant of variants) {
           const row = mapVariant(product, variant, store, shop, seller, context.user.id, organisation, syncedAt);
           if (row) mappedRows.push(row);
           else skippedOutOfStock += 1;
@@ -374,7 +448,7 @@ export const importShopifyCatalog = createServerFn({ method: "POST" })
       imported,
       updated,
       skipped_out_of_stock_or_unavailable: skippedOutOfStock,
-      skipped_products_with_more_than_20_variants: skippedVariantOverflow,
+      products_with_paginated_variants: productsWithPaginatedVariants,
       skipped_already_verified_or_in_review: skippedReviewed,
       skipped_owned_by_another_seller: skippedOtherSeller,
       next_cursor: nextCursor,
