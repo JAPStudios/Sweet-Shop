@@ -334,8 +334,26 @@ export const importProducts = createServerFn({ method: "POST" })
       }),
     );
 
-    const sourceGroups = new Map();
+    // A single CSV upload can itself contain repeated source identifiers.
+    // Collapse those rows before querying existing listings or writing records.
+    const seenIncomingSourceKeys = new Set();
+    const uniqueProducts = [];
+    let skippedDuplicateRows = 0;
     for (const item of products) {
+      const externalId = item.source_variant_id || item.source_product_id;
+      const sourceKey = externalId && item.source_platform && item.source_store_domain
+        ? item.source_platform + "|" + item.source_store_domain + "|" + externalId
+        : "";
+      if (sourceKey && seenIncomingSourceKeys.has(sourceKey)) {
+        skippedDuplicateRows += 1;
+        continue;
+      }
+      if (sourceKey) seenIncomingSourceKeys.add(sourceKey);
+      uniqueProducts.push(item);
+    }
+
+    const sourceGroups = new Map();
+    for (const item of uniqueProducts) {
       if (!item.source_platform || !item.source_store_domain || !(item.source_variant_id || item.source_product_id)) continue;
       const groupKey = item.source_platform + "|" + item.source_store_domain;
       if (!sourceGroups.has(groupKey)) {
@@ -386,7 +404,7 @@ export const importProducts = createServerFn({ method: "POST" })
     const createRows = [];
     let updated = 0;
     let skipped = 0;
-    for (const item of products) {
+    for (const item of uniqueProducts) {
       const externalId = item.source_variant_id || item.source_product_id;
       const key = externalId && item.source_platform && item.source_store_domain
         ? item.source_platform + "|" + item.source_store_domain + "|" + externalId
@@ -421,7 +439,7 @@ export const importProducts = createServerFn({ method: "POST" })
       const created = await asUser.entities.Product.bulkCreate(batch);
       imported += created?.length ?? batch.length;
     }
-    return { imported, updated, skipped };
+    return { imported, updated, skipped: skipped + skippedDuplicateRows, skipped_duplicate_rows: skippedDuplicateRows };
   });
 
 // Export only the signed-in seller's own catalogue records. Internal review notes,
