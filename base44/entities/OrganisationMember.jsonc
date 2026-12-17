@@ -40,6 +40,11 @@
       "default": "active",
       "description": "Revoking a membership ends the worker's ability to list or edit on behalf of the organisation."
     },
+    "jamail_verified": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether JaMail confirmed this worker's employment. Stays false while the JaMail connection is not configured."
+    },
     "revoked_at": {
       "type": "string",
       "format": "date-time"
