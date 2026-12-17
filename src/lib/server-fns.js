@@ -328,21 +328,40 @@ export const importProducts = createServerFn({ method: "POST" })
     const sourceGroups = new Map();
     for (const item of products) {
       if (!item.source_platform || !item.source_store_domain || !(item.source_variant_id || item.source_product_id)) continue;
-      const groupKey = item.source_platform + "|" + (item.source_store_domain ?? "");
+      const groupKey = item.source_platform + "|" + item.source_store_domain;
       if (!sourceGroups.has(groupKey)) {
         sourceGroups.set(groupKey, {
           source_platform: item.source_platform,
-          source_store_domain: item.source_store_domain ?? "",
+          source_store_domain: item.source_store_domain,
+          variantIds: new Set(),
+          productIds: new Set(),
         });
       }
+      const group = sourceGroups.get(groupKey);
+      if (item.source_variant_id) group.variantIds.add(item.source_variant_id);
+      if (item.source_product_id) group.productIds.add(item.source_product_id);
     }
 
     const existingByKey = new Map();
     await Promise.all(
       [...sourceGroups.values()].map(async (group) => {
-        const query = { source_platform: group.source_platform };
-        if (group.source_store_domain) query.source_store_domain = group.source_store_domain;
-        const existingRows = await asUser.entities.Product.filter(query, "-created_date", 500);
+        const identifiers = [];
+        if (group.variantIds.size) {
+          identifiers.push({ source_variant_id: { $in: [...group.variantIds] } });
+        }
+        if (group.productIds.size) {
+          identifiers.push({ source_product_id: { $in: [...group.productIds] } });
+        }
+        const existingRows = await asUser.entities.Product.filter(
+          {
+            source_platform: group.source_platform,
+            source_store_domain: group.source_store_domain,
+            $or: identifiers,
+          },
+          "-created_date",
+          5000,
+          0,
+        );
         for (const existing of existingRows) {
           const externalId = existing.source_variant_id || existing.source_product_id;
           if (!externalId || !existing.source_store_domain) continue;
