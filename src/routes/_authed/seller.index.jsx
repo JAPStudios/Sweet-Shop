@@ -70,8 +70,8 @@ function SellerDashboard() {
       const csv = [
         result.fields.map(escapeCell).join(","),
         ...result.rows.map((row) => result.fields.map((field) => escapeCell(row[field])).join(",")),
-      ].join("\\r\\n");
-      const blob = new Blob(["\\uFEFF", csv], { type: "text/csv;charset=utf-8" });
+      ].join("\r\n");
+      const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
@@ -168,6 +168,9 @@ function SellerDashboard() {
         <div className="flex flex-wrap gap-2">
           <Button type="button" variant="outline" className="rounded-full" onClick={() => setEditingProfile(true)}>
             Edit shop
+          </Button>
+          <Button type="button" variant="outline" className="rounded-full" onClick={downloadCatalogue} disabled={exporting}>
+            <Download className="mr-1.5 h-4 w-4" /> {exporting ? "Exporting…" : "Export CSV"}
           </Button>
           <Button asChild variant="outline" className="rounded-full">
             <Link to="/seller/import">
