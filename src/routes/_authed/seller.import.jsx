@@ -346,14 +346,14 @@ function ImportPage() {
           <PlugZap className="h-4 w-4 text-primary/70" /> Store catalogue imports
         </p>
         <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-          Direct Shopify catalogue import is available for configured Shopify sources when the corresponding Admin API token is configured. Other marketplaces are not connected directly; import only seller-authorised product CSVs where the source service provides them. ACGGoods is not scraped.
+          Direct Shopify catalogue import is available for each supplied Shopify connection when its Admin API token is configured. Other marketplaces are not connected directly; import only seller-authorised product CSVs where the service provides them. ACGGoods is not scraped.
         </p>
       </div>
       {user?.role === "admin" && (
         <section className="sweet-card mt-6 p-6">
           <h2 className="font-heading text-xl">Import from Shopify</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Import active products from the selected Shopify source. Each available variant becomes its own Digital Pantry draft listing so its price and tracked stock remain distinct. The import does not change the source store or publish listings here.
+            Import active products from the selected Shopify connection. Each available variant becomes its own Digital Pantry draft listing so its price and tracked stock remain distinct. The import does not change the selected Shopify connection.
           </p>
           {memberships.length > 0 && (
             <div className="mt-5">
@@ -373,7 +373,7 @@ function ImportPage() {
               </select>
             </div>
           )}
-          <label htmlFor="shopify-source" className="mt-5 block text-sm font-medium">Source store</label>
+          <label htmlFor="shopify-source" className="mt-5 block text-sm font-medium">Shopify connection</label>
           <select
             id="shopify-source"
             value={shopifySourceKey}

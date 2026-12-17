@@ -4,27 +4,30 @@ See the [source register](source-register.md) for the complete supplied-source c
 
 ## Shopify catalogue imports
 
-The seller import page has a direct, read-only catalogue importer for the configured Shopify source domains:
+The seller import page exposes all four supplied Shopify addresses as individually selectable catalogue connections:
 
 - 485dd0-2.myshopify.com
 - nsebj4-cj.myshopify.com
 - pgynix-jx.myshopify.com
+- japbstudios.myshopify.com
 
-Configure the corresponding Base44 secret for each Shopify source:
+Configure the corresponding Base44 secret for the selected connection:
 
-| Shopify source | Base44 secret |
+| Shopify address | Base44 secret |
 |---|---|
 | 485dd0-2.myshopify.com | SHOPIFY_ADMIN_TOKEN_485DD0_2 |
 | nsebj4-cj.myshopify.com | SHOPIFY_ADMIN_TOKEN_NSEBJ4_CJ |
 | pgynix-jx.myshopify.com | SHOPIFY_ADMIN_TOKEN_PGYNIX_JX |
+| japbstudios.myshopify.com | SHOPIFY_ADMIN_TOKEN_JAPBSTUDIOS |
 
-`japbstudios.myshopify.com` is the supplied Shopify destination, not an import source. The current importer reads the three source stores above into private Digital Pantry drafts; it does not publish those listings to the destination store. Outbound Shopify publishing is not implemented here.
+The importer does not infer or assign a source/destination relationship among these addresses. The selected connection is queried through the Shopify Admin GraphQL API, and eligible variants are added to private Digital Pantry drafts. Each connection requires its own authorised token. A secret being present does not establish that Shopify authorisation succeeds.
 
-Each token needs the Shopify Admin API scopes `read_products` and `read_inventory`. The importer uses the versioned Shopify Admin GraphQL API (`2026-10`). Tokens are read only on the server and are never returned to the browser.
+Each token needs the Shopify Admin API scopes read_products and read_inventory. The importer uses the versioned Shopify Admin GraphQL API (2026-10). Tokens are read only on the server and are never returned to the browser.
 
-The importer reads active products in pages of 10, up to 50 products per invocation. It initially reads 20 variants per product and then follows the Shopify variant cursor in pages of up to 250 when additional variants exist. The pagination loop is bounded to nine follow-up pages, which covers Shopify's documented maximum of 2,048 variants per product; if Shopify still reports more pages, the import fails rather than silently creating a partial listing set. Each available variant with positive tracked inventory becomes a separate Digital Pantry draft listing. Prices are imported only when the source shop currency is USD. Unavailable variants, zero stock and untracked inventory are skipped rather than assigning invented inventory. When more products remain, the next-cursor control continues the import.
+The importer reads active products in pages of 10, up to 50 products per invocation. It initially reads 20 variants per product and then follows the Shopify variant cursor in pages of up to 250 when additional variants exist. The pagination loop is bounded to nine follow-up pages; if Shopify still reports more pages, the import fails rather than silently creating a partial listing set. Each available variant with positive tracked inventory becomes a separate Digital Pantry draft listing. Prices are imported only when the selected shop currency is USD. Unavailable variants, zero stock and untracked inventory are skipped. When more products remain, the next-cursor control continues the import.
 
-A repeat import refreshes matching draft or rejected listings owned by the importing seller. Verified listings, listings in review and listings owned by another seller are left unchanged. New listings are private drafts and must pass Digital Pantry's product verification before appearing publicly. The import does not change the source Shopify store, its inventory or its product publication status.
+A repeat import refreshes matching draft or rejected listings owned by the importing seller. Verified listings, listings in review and listings owned by another seller are left unchanged. New listings are private drafts and must pass Digital Pantry product verification before appearing publicly. The importer does not publish products or change inventory in the selected Shopify connection.
+
 
 ## CSV imports from other catalogue sources
 

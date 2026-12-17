@@ -33,19 +33,20 @@ This repository contains the application source for Sweet Shop: Digital Pantry. 
 
 These statements distinguish the intended Digital Pantry service model from functions currently implemented in this repository. They do not imply that JaMail, Butter Bank or UnterSous themselves do not exist.
 
-## Shopify catalogue configuration
+## Shopify catalogue connections
 
-The direct importer uses Shopify Admin API version `2026-10`. Configure the corresponding Base44 server secret for each Shopify source that authorises access:
+The seller import interface exposes all four supplied Shopify addresses as individually selectable connections:
 
-| Shopify source | Base44 secret |
+| Shopify address | Base44 server secret |
 |---|---|
-| `485dd0-2.myshopify.com` | `SHOPIFY_ADMIN_TOKEN_485DD0_2` |
-| `nsebj4-cj.myshopify.com` | `SHOPIFY_ADMIN_TOKEN_NSEBJ4_CJ` |
-| `pgynix-jx.myshopify.com` | `SHOPIFY_ADMIN_TOKEN_PGYNIX_JX` |
+| 485dd0-2.myshopify.com | SHOPIFY_ADMIN_TOKEN_485DD0_2 |
+| nsebj4-cj.myshopify.com | SHOPIFY_ADMIN_TOKEN_NSEBJ4_CJ |
+| pgynix-jx.myshopify.com | SHOPIFY_ADMIN_TOKEN_PGYNIX_JX |
+| japbstudios.myshopify.com | SHOPIFY_ADMIN_TOKEN_JAPBSTUDIOS |
 
-`japbstudios.myshopify.com` is the supplied Shopify destination, not a catalogue-import source. The current importer reads from the three source stores above into private Digital Pantry drafts; it does not publish those listings to the destination store. Outbound Shopify publishing is not implemented in this repository.
+The importer does not assign source or destination roles to these addresses. It uses the connection selected in the seller import interface to read catalogue data and create or refresh private Digital Pantry listings. Each connection requires its own authorised Admin API token. A configured secret is not proof that the token works or that an import has succeeded.
 
-Each token requires the `read_products` and `read_inventory` scopes. Tokens are read server-side and are not returned to the browser. Imported products are drafts; the importer does not publish products to the Shopify source store or change its inventory. See [the catalogue import guide](docs/catalog-import.md) for pagination, variant, inventory and re-import rules.
+Each token requires the Shopify Admin API scopes read_products and read_inventory. Tokens are read server-side and are not returned to the browser. Imported listings remain private until the Digital Pantry verification process is completed. See [the catalogue import guide](docs/catalog-import.md) for pagination, variant, inventory and re-import rules.
 
 ## Development
 

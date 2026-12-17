@@ -8,10 +8,10 @@ The following table preserves the exact addresses supplied for this work. A URL 
 
 | Supplied address | Classification | Repository action |
 |---|---|---|
-| `485dd0-2.myshopify.com` | Shopify catalogue source | Direct read-only importer; separate server-side token required. |
-| `nsebj4-cj.myshopify.com` | Shopify catalogue source | Direct read-only importer; separate server-side token required. |
-| `pgynix-jx.myshopify.com` | Shopify catalogue source | Direct read-only importer; separate server-side token required. |
-| `japbstudios.myshopify.com` | Shopify destination | Destination only; outbound product publishing is not implemented. |
+| `485dd0-2.myshopify.com` | Shopify connection | Individually selectable catalogue connection; authorised server-side token required. |
+| `nsebj4-cj.myshopify.com` | Shopify connection | Individually selectable catalogue connection; authorised server-side token required. |
+| `pgynix-jx.myshopify.com` | Shopify connection | Individually selectable catalogue connection; authorised server-side token required. |
+| `japbstudios.myshopify.com` | Shopify connection | Individually selectable catalogue connection; authorised server-side token required. |
 | `acggoods.com/store/sweet-shop` | Seller storefront | Seller-authorised CSV/data-file import; no scraping. |
 | `depop.com/japstudios` | Seller profile | Seller-authorised CSV import; direct Selling API access requires partner approval. |
 | `partnerapi.depop.com` | Depop API documentation | API research; private partner API, not a public catalogue feed. |
@@ -48,28 +48,18 @@ The following table preserves the exact addresses supplied for this work. A URL 
 | `github.com/orgs/vinted/repositories` | GitHub organisation repository index | Inspect individual repositories; no blanket import or merge. |
 | `sweet-shop-1.base44.app` | Base44 application address | Existing application URL; app source is edited and deployed through Base44, separately from GitHub commits. |
 
-## Product catalogue sources
+## Product catalogue connections
 
-| Source | Source type | Current repository handling |
-|---|---|---|
-| `485dd0-2.myshopify.com` | Shopify store | Direct read-only Shopify Admin GraphQL importer; requires its own server-side token. |
-| `nsebj4-cj.myshopify.com` | Shopify store | Direct read-only Shopify Admin GraphQL importer; requires its own server-side token. |
-| `pgynix-jx.myshopify.com` | Shopify store | Direct read-only Shopify Admin GraphQL importer; requires its own server-side token. |
-| `acggoods.com/store/sweet-shop` | Creator storefront | Seller-authorised CSV/data-file import only. Do not scrape; ACGGOODS terms prohibit unauthorised scraping. |
-| `depop.com/japstudios` | Depop seller profile | Seller-authorised CSV import. Direct Selling API access is private and requires Depop partner approval. |
-| `japstudios.etsy.com` | Etsy shop | Seller-authorised CSV import. Etsy Open API v3 provides shop-listing endpoints; a direct connection requires a registered Seller App/API key and the applicable authorisation. |
-| `patreon.com/JAPStudios/shop` | Patreon creator shop | Seller-authorised product export/CSV import. The published API v2 resource endpoint list covers identity, campaigns, members, posts, lives and webhooks; it does not document a shop-product catalogue endpoint. |
-| `vinted.com/member/<seller-id>` | Vinted seller profile | Seller-authorised CSV import. Direct Vinted Pro integration requires the account to be allowlisted. |
-
-### Shopify destination
-
-`japbstudios.myshopify.com` is the supplied destination store, not a catalogue-import source. The current importer reads from the three Shopify source stores above into private Digital Pantry drafts. It does not publish Digital Pantry listings to the destination store; outbound Shopify publishing is not implemented here.
+| Shopify address | Current repository handling |
+|---|---|
+| 485dd0-2.myshopify.com | Individually selectable Shopify Admin GraphQL connection; requires its own server-side token. |
+| nsebj4-cj.myshopify.com | Individually selectable Shopify Admin GraphQL connection; requires its own server-side token. |
+| pgynix-jx.myshopify.com | Individually selectable Shopify Admin GraphQL connection; requires its own server-side token. |
+| japbstudios.myshopify.com | Individually selectable Shopify Admin GraphQL connection; requires its own server-side token. |
 
 ## Direct Shopify integration
 
-The direct Shopify importer is read-only. It imports active USD catalogue variants with available, positively tracked inventory into private Digital Pantry drafts. It does not publish to the source store or change source inventory. See [catalogue import and export rules](catalog-import.md).
-
-The three Shopify source domains above are present in `src/lib/shopify-import-fns.js`. Each requires a distinct server-side Base44 secret. Presence in source code does not establish that the secret has been supplied, that API access works, or that products have been imported.
+All four supplied Shopify addresses are exposed as individual connections in the seller import interface. The importer queries the selected connection and creates or refreshes eligible private Digital Pantry drafts. It does not infer a source/destination relationship among the addresses. Each connection requires its own server-side Base44 secret. A secret being present does not prove that Shopify authorisation succeeds or that products have been imported. See [catalogue import and export rules](catalog-import.md).
 
 ### Other marketplace API access
 
