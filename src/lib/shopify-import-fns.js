@@ -456,3 +456,228 @@ export const importShopifyCatalog = createServerFn({ method: "POST" })
       verification: "All imported or refreshed listings remain private drafts or retain their existing rejected status until reviewed.",
     };
   });
+
+
+const DESTINATION_STORE = {
+  domain: "japbstudios.myshopify.com",
+  secretName: "SHOPIFY_ADMIN_TOKEN_JAPSTUDIOS",
+};
+
+const DESTINATION_STATUS_QUERY = [
+  "query DigitalPantryDestinationStatus {",
+  "  shop { name currencyCode }",
+  "  locations(first: 20) { nodes { id name isActive } }",
+  "}",
+].join("\n");
+
+const DESTINATION_PRODUCT_SET = [
+  "mutation DigitalPantryProductSet($input: ProductSetInput!, $identifier: ProductSetIdentifiers) {",
+  "  productSet(input: $input, identifier: $identifier, synchronous: true) {",
+  "    product { id handle status variants(first: 1) { nodes { id inventoryQuantity } } }",
+  "    userErrors { field message }",
+  "  }",
+  "}",
+].join("\n");
+
+const destinationRequest = async (token, query, variables = {}) => {
+  const response = await fetch(
+    "https://" + DESTINATION_STORE.domain + "/admin/api/" + API_VERSION + "/graphql.json",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Shopify-Access-Token": token,
+      },
+      body: JSON.stringify({ query, variables }),
+    },
+  );
+  let payload;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new Error("Shopify returned an unreadable response from " + DESTINATION_STORE.domain + ".");
+  }
+  if (!response.ok) {
+    throw new Error(
+      "Shopify returned HTTP " + response.status + " from " + DESTINATION_STORE.domain +
+      ". Confirm the destination Admin API token and its permissions.",
+    );
+  }
+  if (Array.isArray(payload.errors) && payload.errors.length) {
+    throw new Error(payload.errors.map((item) => item.message).filter(Boolean).join("; "));
+  }
+  return payload.data;
+};
+
+const escapeHtml = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character]);
+
+const destinationHandle = (product) => {
+  const suffix = String(product.id ?? "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(-32);
+  if (!suffix) throw new Error("A listing is missing its Digital Pantry identifier.");
+  return "digital-pantry-" + suffix;
+};
+
+export const getShopifyDestinationStatus = createServerFn({ method: "GET" })
+  .middleware([requireUser])
+  .handler(async ({ context }) => {
+    requireAdmin(context.user);
+    const token = await secrets.get(DESTINATION_STORE.secretName);
+    const configured = typeof token === "string" && token.trim().length > 0;
+    if (!configured) {
+      return {
+        domain: DESTINATION_STORE.domain,
+        configured: false,
+        connected: false,
+        secret_name: DESTINATION_STORE.secretName,
+        required_scopes: ["read_locations", "write_products", "write_inventory"],
+      };
+    }
+    const data = await destinationRequest(token.trim(), DESTINATION_STATUS_QUERY);
+    const locations = (data?.locations?.nodes ?? []).filter((location) => location.isActive);
+    return {
+      domain: DESTINATION_STORE.domain,
+      configured: true,
+      connected: true,
+      shop_name: data?.shop?.name ?? DESTINATION_STORE.domain,
+      currency: data?.shop?.currencyCode ?? "",
+      locations: locations.map(({ id, name }) => ({ id, name })),
+      ready: locations.length > 0 && data?.shop?.currencyCode === "USD",
+      required_scopes: ["read_locations", "write_products", "write_inventory"],
+    };
+  });
+
+export const pushVerifiedProductsToShopify = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(z.object({
+    offset: z.number().int().min(0).max(100000).default(0),
+    limit: z.number().int().min(1).max(20).default(10),
+  }))
+  .handler(async ({ data, context }) => {
+    requireAdmin(context.user);
+    const tokenValue = await secrets.get(DESTINATION_STORE.secretName);
+    const token = typeof tokenValue === "string" ? tokenValue.trim() : "";
+    if (!token) {
+      throw Object.assign(
+        new Error("The destination Shopify Admin API token is not configured. Add " + DESTINATION_STORE.secretName + "."),
+        { status: 503 },
+      );
+    }
+
+    const status = await destinationRequest(token, DESTINATION_STATUS_QUERY);
+    if (status?.shop?.currencyCode !== "USD") {
+      throw Object.assign(new Error("The destination Shopify store must use USD to receive Digital Pantry prices."), { status: 400 });
+    }
+    const locations = (status.locations?.nodes ?? []).filter((location) => location.isActive);
+    const location = locations[0];
+    if (!location) {
+      throw Object.assign(
+        new Error("The destination Shopify store has no active inventory location. Enable a location before synchronising stock."),
+        { status: 400 },
+      );
+    }
+
+    const asUser = context.getBase44();
+    const page = await asUser.entities.Product.filter(
+      { verification_status: "verified" },
+      "-created_date",
+      data.limit + 1,
+      data.offset,
+    );
+    const batch = page.slice(0, data.limit);
+    const results = [];
+
+    for (const product of batch) {
+      const stock = Number(product.stock);
+      const price = Number(product.price_cents);
+      if (!Number.isInteger(stock) || stock < 1 || !Number.isInteger(price) || price < 0) {
+        results.push({ id: product.id, title: product.title, status: "skipped", reason: "Listing requires a positive stock quantity and a valid USD price." });
+        continue;
+      }
+
+      const handle = destinationHandle(product);
+      const variant = {
+        price: (price / 100).toFixed(2),
+        sku: ("DP-" + String(product.id)).slice(0, 100),
+        inventoryPolicy: "DENY",
+        inventoryItem: { tracked: true },
+        optionValues: [{ optionName: "Title", name: "Default Title" }],
+        inventoryQuantities: [{
+          locationId: location.id,
+          name: "available",
+          quantity: stock,
+        }],
+      };
+      if (Number.isInteger(product.compare_at_price_cents) && product.compare_at_price_cents > price) {
+        variant.compareAtPrice = (product.compare_at_price_cents / 100).toFixed(2);
+      }
+
+      const input = {
+        handle,
+        title: String(product.title ?? "").slice(0, 255),
+        descriptionHtml: "<p>" + escapeHtml(product.description ?? "") + "</p>",
+        productType: String(product.category ?? "Other").slice(0, 255),
+        vendor: String(product.seller_name ?? "Sweet Shop: Digital Pantry").slice(0, 255),
+        status: "ACTIVE",
+        tags: ["digital-pantry", "digital-pantry-listing-" + String(product.id).slice(0, 80)],
+        productOptions: [{
+          name: "Title",
+          position: 1,
+          values: [{ name: "Default Title" }],
+        }],
+        variants: [variant],
+      };
+      if (typeof product.image_url === "string" && product.image_url.startsWith("https://")) {
+        input.files = [{
+          originalSource: product.image_url,
+          contentType: "IMAGE",
+          alt: String(product.title ?? "").slice(0, 255),
+        }];
+      }
+
+      try {
+        const response = await destinationRequest(token, DESTINATION_PRODUCT_SET, {
+          input,
+          identifier: { handle },
+        });
+        const payload = response?.productSet;
+        const errors = payload?.userErrors ?? [];
+        if (errors.length || !payload?.product?.id) {
+          results.push({
+            id: product.id,
+            title: product.title,
+            status: "failed",
+            reason: errors.map((item) => item.message).join("; ") || "Shopify did not return a saved product.",
+          });
+          continue;
+        }
+        results.push({
+          id: product.id,
+          title: product.title,
+          status: "synced",
+          shopify_product_id: payload.product.id,
+          handle: payload.product.handle,
+          shopify_status: payload.product.status,
+        });
+      } catch (error) {
+        results.push({ id: product.id, title: product.title, status: "failed", reason: error?.message ?? "Shopify synchronisation failed." });
+      }
+    }
+
+    return {
+      destination: DESTINATION_STORE.domain,
+      location: location.name,
+      processed: results.length,
+      synced: results.filter((item) => item.status === "synced").length,
+      skipped: results.filter((item) => item.status === "skipped").length,
+      failed: results.filter((item) => item.status === "failed").length,
+      next_offset: page.length > data.limit ? data.offset + data.limit : null,
+      results,
+    };
+  });
