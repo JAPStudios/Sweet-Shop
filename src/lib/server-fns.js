@@ -420,12 +420,12 @@ export const importProducts = createServerFn({ method: "POST" })
 export const exportSellerProducts = createServerFn({ method: "GET" })
   .middleware([requireUser])
   .handler(async ({ context }) => {
-    const rows = await context.getBase44().entities.Product.filter(
-      { created_by_id: context.user.id },
-      "-created_date",
-      5000,
-      0,
-    );
+    const products = context.getBase44().entities.Product;
+    const query = { created_by_id: context.user.id };
+    const rows = await products.filter(query, "-created_date", 5000, 0);
+    const overflow = rows.length === 5000
+      ? await products.filter(query, "-created_date", 1, 5000)
+      : [];
     const fields = [
       "title",
       "price_cents",
@@ -457,6 +457,6 @@ export const exportSellerProducts = createServerFn({ method: "GET" })
       rows: rows.map((row) => Object.fromEntries(
         fields.map((field) => [field, row[field] ?? ""]),
       )),
-      truncated: rows.length === 5000,
+      truncated: overflow.length > 0,
     };
   });
