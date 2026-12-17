@@ -1,42 +1,50 @@
-# Digital Pantry catalogue imports
+# Digital Pantry catalogue imports and exports
 
-## Shopify stores
+## Shopify catalogue imports
 
-The seller import page has a direct, read-only catalogue importer for these configured stores:
+The seller import page has a direct, read-only catalogue importer for the configured Shopify source domains:
 
 - 485dd0-2.myshopify.com
 - nsebj4-cj.myshopify.com
 - pgynix-jx.myshopify.com
 
-Configure one Base44 secret for each store:
+Configure the corresponding Base44 secret for each Shopify source:
 
-| Store | Base44 secret |
+| Shopify source | Base44 secret |
 |---|---|
 | 485dd0-2.myshopify.com | SHOPIFY_ADMIN_TOKEN_485DD0_2 |
 | nsebj4-cj.myshopify.com | SHOPIFY_ADMIN_TOKEN_NSEBJ4_CJ |
 | pgynix-jx.myshopify.com | SHOPIFY_ADMIN_TOKEN_PGYNIX_JX |
 
-Each token needs the Shopify Admin API scopes read_products and read_inventory. The importer uses the versioned Shopify Admin GraphQL API (2026-10). Tokens are read only on the server and are never returned to the browser.
+Each token needs the Shopify Admin API scopes `read_products` and `read_inventory`. The importer uses the versioned Shopify Admin GraphQL API (`2026-10`). Tokens are read only on the server and are never returned to the browser.
 
 The importer reads active products and up to 20 variants per product. Each available variant with positive tracked inventory becomes a separate Digital Pantry draft listing. Prices are imported only when the source shop currency is USD. Products with more than 20 variants, unavailable variants, zero stock and untracked inventory are skipped rather than assigning invented inventory. It reads up to 50 source products per invocation; when more products remain, the next-cursor control continues the import.
 
-A repeat import refreshes matching draft or rejected listings owned by the importing seller. Verified listings, listings in review and listings owned by another seller are left unchanged. New listings are private drafts and must pass Digital Pantry's product verification before appearing publicly. The import does not change the source Shopify store, its inventory, or its product publication status.
+A repeat import refreshes matching draft or rejected listings owned by the importing seller. Verified listings, listings in review and listings owned by another seller are left unchanged. New listings are private drafts and must pass Digital Pantry's product verification before appearing publicly. The import does not change the source Shopify store, its inventory or its product publication status.
 
-## CSV imports from other stores
+## CSV imports from other catalogue sources
 
-The CSV importer recognises source metadata columns:
+The CSV importer recognises these source metadata columns:
 
-- source_platform
-- source_store_domain
-- source_product_id
-- source_variant_id
-- source_variant_label
-- source_product_url
-- source_sku
-- source_vendor
-- source_tags
-- source_currency
+- `source_platform`
+- `source_store_domain`
+- `source_product_id`
+- `source_variant_id`
+- `source_variant_label`
+- `source_product_url`
+- `source_sku`
+- `source_vendor`
+- `source_tags`
+- `source_currency`
 
-If source_platform is omitted, it is inferred from source_product_url for Shopify, Etsy, Depop, Vinted, Patreon and ACGoods domains. Reimporting a row with a matching source store domain and source identifier refreshes an existing draft or rejected listing instead of creating another copy. Verified listings and listings in review are not overwritten.
+If `source_platform` is omitted, it is inferred from `source_product_url` for Shopify, Etsy, Depop, Vinted, Patreon and ACGoods domains. Reimporting a row with a matching source platform, store domain and source identifier refreshes an existing draft or rejected listing instead of creating another copy. Verified listings and listings in review are not overwritten.
 
-The current direct API integration is Shopify only. Etsy and Patreon product records can be imported from seller-authorised product exports when those account tools provide them. Depop's Selling API is private and requires partner access; Vinted Pro integrations are limited to allowlisted businesses. ACGoods' published terms prohibit scraping, and its public documentation does not establish a product-catalogue export or public API. No automated collection from those services is implemented. ACGoods items may be imported only from an authorised product export or data file supplied by the seller. The affiliate and referral URLs in the project notes are not product catalogues and are not imported as listings.
+The seller import page accepts CSV files up to 5 MB and processes valid rows in batches of up to 50. Each imported listing remains private until it passes Digital Pantry's verification process. If a batch fails after earlier batches have completed, the page reports the number already imported so those rows can be removed before retrying.
+
+The current direct API integration is Shopify only. Etsy and Patreon product records can be imported from seller-authorised product exports when those account tools provide them. Depop's Selling API is private and requires partner access; Vinted Pro integrations are limited to allowlisted businesses. ACGoods' published terms prohibit scraping, and its public documentation does not establish a product-catalogue export or public API. ACGoods items may be imported only from an authorised product export or data file supplied by the seller. The affiliate and referral URLs in the project notes are not product catalogues and are not imported as listings.
+
+## Seller catalogue export
+
+The seller dashboard's CSV export includes only catalogue records owned by the signed-in seller. It exports listing details, source platform and store identifiers, product and variant identifiers, source URLs, SKU, vendor, tags and currency. These identifiers allow an exported catalogue to be edited and re-imported without automatically creating duplicate draft listings.
+
+The export is limited to 5,000 records per request. It excludes internal verification notes, legitimacy and test records, private identity data and other sellers' listings. Exporting a catalogue does not publish listings or change their verification status.

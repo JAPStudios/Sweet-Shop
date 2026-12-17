@@ -22,8 +22,9 @@ This repository contains the Shopify-connected website source and the full-stack
 
 - Public marketplace results include listings with a `verified` status only. New and imported listings remain private drafts until the Digital Pantry verification process is completed.
 - Seller accounts can create listings and import seller-authorised catalogue data. The application records seller-union membership on seller profiles.
-- The direct Shopify catalogue importer has source entries for the supplied stores: `485dd0-2.myshopify.com`, `nsebj4-cj.myshopify.com` and `pgynix-jx.myshopify.com`. It reads catalogue data through the Shopify Admin GraphQL API and requires a separate server-side Base44 secret for each store. The presence of a configured source in code does not mean its API token has been supplied or that its catalogue has been imported.
+- The direct Shopify catalogue importer reads the configured Shopify source domains listed in `src/lib/shopify-import-fns.js`. It reads catalogue data through the Shopify Admin GraphQL API and requires a separate server-side Base44 secret for each configured source. The presence of a configured source in code does not mean its API token has been supplied or that its catalogue has been imported.
 - CSV imports support source metadata for Shopify, Etsy, Depop, Vinted, Patreon and ACGoods. Direct API import is implemented for Shopify; other sources require authorised exports or separately authorised integrations.
+- The seller dashboard can export the signed-in seller's own catalogue records as UTF-8 CSV, including source identifiers used for re-import matching. The export excludes internal verification notes and other sellers' records.
 - Organisation records and employee memberships are currently maintained within Digital Pantry. JaMail account, organisation and employment synchronisation is not implemented. Revoking a local worker membership removes that worker's listing access in this application.
 - Butter Bank is the intended source of income eligibility decisions and affordability adjustments. The Butter Bank assessment connection is not implemented; the application does not create an external assessment or invent/apply an income-based price adjustment.
 - Delivery quotes group sellers by pickup location and use the configured delivery-rate schedule. Payment processing is not configured, so checkout does not create paid orders or reserve stock.
@@ -33,9 +34,9 @@ These statements distinguish the intended Digital Pantry service model from func
 
 ## Shopify catalogue configuration
 
-The direct importer uses Shopify Admin API version `2026-10`. Configure these Base44 server secrets when the corresponding store authorises access:
+The direct importer uses Shopify Admin API version `2026-10`. Configure the corresponding Base44 server secret for each Shopify source that authorises access:
 
-| Shopify store | Base44 secret |
+| Shopify source | Base44 secret |
 |---|---|
 | `485dd0-2.myshopify.com` | `SHOPIFY_ADMIN_TOKEN_485DD0_2` |
 | `nsebj4-cj.myshopify.com` | `SHOPIFY_ADMIN_TOKEN_NSEBJ4_CJ` |
