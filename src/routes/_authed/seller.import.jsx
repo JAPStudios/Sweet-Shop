@@ -336,6 +336,11 @@ function ImportPage() {
       <Link to="/seller" className="text-xs font-medium text-primary/80 hover:text-primary">
         ← Seller dashboard
       </Link>
+      {user?.role === "admin" && (
+        <Link to="/seller/shopify" className="ml-4 text-xs font-medium text-primary/80 hover:text-primary">
+          Shopify destination sync →
+        </Link>
+      )}
       <h1 className="mt-4 text-3xl">Import listings</h1>
       <p className="mt-2 text-sm text-muted-foreground">
         Import product rows from a CSV export. Common Shopify, Etsy, Wix and Squarespace product headers are recognised alongside the normalized template below. Imported listings remain private drafts and go through the same testing and legitimacy review as other listings.
