@@ -414,3 +414,49 @@ export const importProducts = createServerFn({ method: "POST" })
     }
     return { imported, updated, skipped };
   });
+
+// Export only the signed-in seller's own catalogue records. Internal review notes,
+// identity metadata and other sellers' records are deliberately excluded.
+export const exportSellerProducts = createServerFn({ method: "GET" })
+  .middleware([requireUser])
+  .handler(async ({ context }) => {
+    const rows = await context.getBase44().entities.Product.filter(
+      { created_by_id: context.user.id },
+      "-created_date",
+      5000,
+      0,
+    );
+    const fields = [
+      "title",
+      "price_cents",
+      "compare_at_price_cents",
+      "category",
+      "description",
+      "provenance",
+      "stock",
+      "maker_type",
+      "organisation_id",
+      "maker_name",
+      "maker_compensation_cents",
+      "is_on_demand",
+      "lead_time_days",
+      "image_url",
+      "source_platform",
+      "source_store_domain",
+      "source_product_id",
+      "source_variant_id",
+      "source_variant_label",
+      "source_product_url",
+      "source_sku",
+      "source_vendor",
+      "source_tags",
+      "source_currency",
+    ];
+    return {
+      fields,
+      rows: rows.map((row) => Object.fromEntries(
+        fields.map((field) => [field, row[field] ?? ""]),
+      )),
+      truncated: rows.length === 5000,
+    };
+  });
