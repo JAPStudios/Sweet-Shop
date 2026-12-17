@@ -339,7 +339,7 @@ export const importProducts = createServerFn({ method: "POST" })
     const seenIncomingSourceKeys = new Set();
     const uniqueProducts = [];
     let skippedDuplicateRows = 0;
-    for (const item of uniqueProducts) {
+    for (const item of products) {
       const externalId = item.source_variant_id || item.source_product_id;
       const sourceKey = externalId && item.source_platform && item.source_store_domain
         ? item.source_platform + "|" + item.source_store_domain + "|" + externalId
@@ -404,7 +404,7 @@ export const importProducts = createServerFn({ method: "POST" })
     const createRows = [];
     let updated = 0;
     let skipped = 0;
-    for (const item of products) {
+    for (const item of uniqueProducts) {
       const externalId = item.source_variant_id || item.source_product_id;
       const key = externalId && item.source_platform && item.source_store_domain
         ? item.source_platform + "|" + item.source_store_domain + "|" + externalId
