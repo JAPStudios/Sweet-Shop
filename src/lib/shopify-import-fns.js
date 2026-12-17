@@ -305,11 +305,19 @@ export const importShopifyCatalog = createServerFn({ method: "POST" })
       nextCursor = after;
     }
 
-    const existingRows = await asUser.entities.Product.filter(
-      { source_platform: "shopify", source_store_domain: store.domain },
-      "-created_date",
-      500,
-    );
+    const sourceVariantIds = [...new Set(mappedRows.map((row) => row.source_variant_id))];
+    const existingRows = sourceVariantIds.length
+      ? await asUser.entities.Product.filter(
+          {
+            source_platform: "shopify",
+            source_store_domain: store.domain,
+            source_variant_id: { $in: sourceVariantIds },
+          },
+          "-created_date",
+          5000,
+          0,
+        )
+      : [];
     const existingByVariant = new Map();
     for (const item of existingRows) {
       if (!item.source_variant_id) continue;
