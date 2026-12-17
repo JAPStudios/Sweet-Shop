@@ -10,7 +10,7 @@ The catalogue also includes handcrafted, made-to-order products made by incarcer
 
 ## Project components in this repository
 
-This repository contains the Shopify-connected website source and the full-stack Base44 application for the same Sweet Shop: Digital Pantry project. The application uses TanStack Start, React 19 and JavaScript. It is hosted through Base44 and uses Base44 entities and server functions for application data and operations.
+This repository contains the application source for Sweet Shop: Digital Pantry. The application uses TanStack Start, React 19 and JavaScript, with Base44 entities and server functions for application data and operations. Its Shopify integration is a read-only catalogue importer that transfers seller-authorised product data into Digital Pantry listings. This repository does not contain a Shopify theme or Hydrogen storefront implementation, and changes committed here do not directly modify or publish the Shopify storefront.
 
 - `src/routes/` contains the application pages.
 - `src/lib/` contains server-side marketplace, seller, catalogue, organisation, income, order and integration functions.
