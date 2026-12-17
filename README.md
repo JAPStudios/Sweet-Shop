@@ -41,6 +41,7 @@ The direct importer uses Shopify Admin API version `2026-10`. Configure the corr
 | `485dd0-2.myshopify.com` | `SHOPIFY_ADMIN_TOKEN_485DD0_2` |
 | `nsebj4-cj.myshopify.com` | `SHOPIFY_ADMIN_TOKEN_NSEBJ4_CJ` |
 | `pgynix-jx.myshopify.com` | `SHOPIFY_ADMIN_TOKEN_PGYNIX_JX` |
+| `japbstudios.myshopify.com` | `SHOPIFY_ADMIN_TOKEN_JAPSTUDIOS` |
 
 Each token requires the `read_products` and `read_inventory` scopes. Tokens are read server-side and are not returned to the browser. Imported products are drafts; the importer does not publish products to the Shopify source store or change its inventory. See [the catalogue import guide](docs/catalog-import.md) for pagination, variant, inventory and re-import rules.
 
