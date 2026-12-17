@@ -1,5 +1,7 @@
 # Digital Pantry catalogue imports and exports
 
+See the [source register](source-register.md) for the complete supplied-source classification, API access requirements and current integration boundaries.
+
 ## Shopify catalogue imports
 
 The seller import page has a direct, read-only catalogue importer for the configured Shopify source domains:
