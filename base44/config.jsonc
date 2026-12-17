@@ -1,5 +1,5 @@
 {
-  "name": "base44-app",
+  "name": "Sweet Shop: Digital Pantry",
   "site": {
     "installCommand": "npm install",
     "buildCommand": "npm run build",
