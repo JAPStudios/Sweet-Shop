@@ -65,7 +65,7 @@ const VARIANT_QUERY = [
   "    }",
   "  }",
   "}",
-].join("\\n");
+].join("\n");
 
 const cleanHtml = (value) =>
   String(value ?? "")
