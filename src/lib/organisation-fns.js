@@ -125,7 +125,6 @@ export const saveOrganisation = createServerFn({ method: "POST" })
       worker_name: context.user.full_name ?? "",
       role: "owner",
       status: "active",
-      jamail_verified: false,
       revoked_at: "",
       revoked_reason: "",
     });
@@ -169,7 +168,6 @@ export const addWorker = createServerFn({ method: "POST" })
       worker_name: data.worker_name ?? current?.worker_name ?? "",
       role: "worker",
       status: "active",
-      jamail_verified: false,
       revoked_at: "",
       revoked_reason: "",
     };
